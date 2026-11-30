@@ -1,30 +1,28 @@
-@import url("https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700;800&family=Nanum+Gothic+Coding:wght@400;700&display=swap");
-
 /* MasteryDojo — manual-page world.
    Two grounds (terminal man / printed manual), ink, one ultramarine accent.
    Selection, active navigation, and the status bar are reverse video. */
 
 :root {
   color-scheme: dark;
-  --paper: #0f1114;
-  --paper-2: #171a1f;
-  --paper-3: #1f232a;
-  --ink: #e7e8e4;
-  --ink-2: #a9aeb6;
-  --ink-3: #858b95;
-  --rule: #2a2e35;
-  --rule-strong: #474d57;
-  --accent: #9aa9ff;
-  --ok: #5fd197;
-  --bad: #ff8375;
-  --bar-accent: #2336c9;
-  --bar-accent-ink: #ffffff;
-  --scrim: rgba(4, 5, 7, 0.62);
+  --paper: light-dark(#f2f3f0, #0f1114);
+  --paper-2: light-dark(#e7e9e5, #171a1f);
+  --paper-3: light-dark(#dcdfda, #1f232a);
+  --ink: light-dark(#15171b, #e7e8e4);
+  --ink-2: light-dark(#464c56, #a9aeb6);
+  --ink-3: light-dark(#5c636e, #858b95);
+  --rule: light-dark(#cdd0d3, #2a2e35);
+  --rule-strong: light-dark(#8f959e, #474d57);
+  --accent: light-dark(#2336c9, #9aa9ff);
+  --ok: light-dark(#0b6e41, #5fd197);
+  --bad: light-dark(#b3241a, #ff8375);
+  --bar-accent: light-dark(#3f55ff, #2336c9);
+  --bar-accent-ink: light-dark(#ffffff, #ffffff);
+  --scrim: light-dark(rgba(21, 23, 27, 0.4), rgba(4, 5, 7, 0.62));
 
   --font-body: "Gothic A1", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --font-mono: "Nanum Gothic Coding", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  --fs-small: 0.8125rem;
+  --fs-small: 0.875rem;
   --fs-body: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
   --fs-prompt: clamp(1.375rem, 1.05rem + 1.4vw, 2.125rem);
   --fs-track: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
@@ -36,22 +34,9 @@
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-:root[data-theme="light"] {
+:root[data-theme="light"],
+:root:has(meta[name="color-scheme"][content="light"]) {
   color-scheme: light;
-  --paper: #f2f3f0;
-  --paper-2: #e7e9e5;
-  --paper-3: #dcdfda;
-  --ink: #15171b;
-  --ink-2: #464c56;
-  --ink-3: #5c636e;
-  --rule: #cdd0d3;
-  --rule-strong: #8f959e;
-  --accent: #2336c9;
-  --ok: #0b6e41;
-  --bad: #b3241a;
-  --bar-accent: #3f55ff;
-  --bar-accent-ink: #ffffff;
-  --scrim: rgba(21, 23, 27, 0.4);
 }
 
 *,
@@ -76,7 +61,7 @@ body {
   font-size: var(--fs-body);
   line-height: 1.6;
   word-break: keep-all;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
   caret-color: var(--accent);
   -webkit-font-smoothing: antialiased;
 }
@@ -116,10 +101,33 @@ a {
   outline-offset: 2px;
 }
 
+h1,
+h2,
+h3,
+h4,
+p,
+li,
+dt,
+dd,
+label,
+a,
+button,
+nav {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
 code,
 kbd,
 pre {
   font-family: var(--font-mono);
+}
+
+/* Code and URLs may break anywhere so long identifiers never force horizontal scroll. */
+code,
+kbd {
+  word-break: normal;
+  overflow-wrap: anywhere;
 }
 
 img {
@@ -179,6 +187,9 @@ img {
   font-weight: 700;
   font-size: 0.9375rem;
   letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
   min-height: 44px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -200,7 +211,7 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 12px;
   border: 1px solid var(--rule-strong);
   font-size: var(--fs-small);
@@ -221,8 +232,8 @@ img {
 .md-controls button {
   display: inline-grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border: 1px solid var(--rule);
   margin-left: -1px;
   color: var(--ink-2);
@@ -254,7 +265,7 @@ img {
   padding: 16px var(--gutter) max(16px, env(safe-area-inset-bottom));
   border-top: 1px solid var(--rule);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-small);
   color: var(--ink-3);
 }
 
@@ -268,7 +279,7 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 32px;
+  min-height: 44px;
   color: var(--ink-2);
 }
 
@@ -456,7 +467,7 @@ button.md-track:hover {
 
 .md-track-meter small {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-small);
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
 }
@@ -517,7 +528,7 @@ button.md-track:hover {
 
 .md-manuals small {
   grid-column: 2;
-  font-size: 0.75rem;
+  font-size: var(--fs-small);
   color: var(--ink-3);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -648,7 +659,7 @@ button.md-track:hover {
 
 .md-index-list button small {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-small);
   color: var(--ink-3);
   font-variant-numeric: tabular-nums;
 }
@@ -767,7 +778,7 @@ button.md-track:hover {
 }
 
 .md-flags button code {
-  font-size: 0.75rem;
+  font-size: var(--fs-small);
   font-weight: 400;
   color: var(--ink-3);
 }
@@ -937,7 +948,7 @@ button.md-track:hover {
   width: 1.75rem;
   height: 1.75rem;
   border: 1px solid var(--rule-strong);
-  font-size: 0.8125rem;
+  font-size: var(--fs-small);
   color: var(--ink-2);
 }
 
@@ -1101,7 +1112,7 @@ button.md-track:hover {
 }
 
 .md-status-stats dt {
-  font-size: 0.75rem;
+  font-size: var(--fs-small);
   font-weight: 700;
   opacity: 0.72;
 }
@@ -1115,7 +1126,7 @@ button.md-track:hover {
 
 .md-keyhint {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--fs-small);
   opacity: 0.72;
 }
 
@@ -1147,6 +1158,7 @@ button.md-track:hover {
 }
 
 .md-status-actions button.primary {
+  min-height: 48px;
   min-width: 9rem;
   border-color: var(--bar-accent);
   background: var(--bar-accent);
@@ -1244,6 +1256,7 @@ button.md-track:hover {
   font-family: var(--font-mono);
   font-size: clamp(3rem, 2rem + 4vw, 5rem);
   line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
 .md-streak-figure span {
@@ -1276,7 +1289,7 @@ button.md-track:hover {
 
 .md-achievements em {
   font-style: normal;
-  font-size: 0.75rem;
+  font-size: var(--fs-small);
   font-weight: 700;
   padding: 2px 8px;
   border: 1px solid var(--rule-strong);
@@ -1381,7 +1394,7 @@ button.md-track:hover {
 
 .md-dialog-head :focus-visible {
   outline-color: var(--paper);
-  outline-offset: -4px;
+  outline-offset: 2px;
 }
 
 .md-settings {
@@ -1527,13 +1540,13 @@ button.md-track:hover {
   }
 
   .md-index-toggle {
-    width: 40px;
+    width: 44px;
     padding: 0;
     justify-content: center;
   }
 
   .md-controls button {
-    width: 38px;
+    width: 44px;
   }
 
   .md-flags button {
@@ -1555,5 +1568,10 @@ button.md-track:hover {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+  }
+
+  .md-index,
+  .md-index.open {
+    transform: none;
   }
 }

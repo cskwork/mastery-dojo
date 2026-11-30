@@ -718,6 +718,8 @@ function TrainingView({
   // Keyboard-first drilling, `less` style. Handlers read the latest render via a ref.
   const keyHandler = useRef<(event: KeyboardEvent) => void>(() => {});
   keyHandler.current = (event: KeyboardEvent) => {
+    // Korean IME: Enter that confirms a Hangul syllable must not check or advance the drill.
+    if (event.isComposing || event.keyCode === 229) return;
     if (settingsOpen || event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey) return;
     const target = event.target as HTMLElement | null;
     const typing = !!target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable);
@@ -1271,6 +1273,9 @@ export function PythonDojoApp() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+    // Keep <meta name="color-scheme"> in sync so native UI and light-dark() follow the override.
+    const colorSchemeMeta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
+    if (colorSchemeMeta) colorSchemeMeta.content = theme;
     window.localStorage.setItem("dojo-theme", theme);
   }, [theme]);
 
