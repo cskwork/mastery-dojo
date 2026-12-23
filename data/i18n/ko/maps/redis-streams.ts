@@ -10,7 +10,7 @@ export const redisStreamsChrome: FactoryChromeKo = {
   welcomeTitle: "StreamsDojo에 오신 것을 환영합니다!",
   welcomeBody: "StreamsDojo는 이벤트 프로듀서, 컨슈머 그룹, 안정적인 처리를 위한 짧은 드릴로 Redis Streams를 가르칩니다.",
   subjectName: "Redis Streams",
-  footerMeta: "커뮤니티 제작 ~ stream bloom ~ zen maru gothic ~ v0.1.18 (알파)",
+  footerMeta: "오픈소스 학습 프로젝트",
   cards: {
     "stream-foundations": { label: "기초", summary: "엔트리, ID, 읽기" },
     "stream-producers": { label: "프로듀서", summary: "XADD, 트림, 이벤트 형태" },
@@ -87,7 +87,7 @@ export const redisStreamsBaseDrills: Record<string, DrillTextKo> = {
 
 // curriculumTopics — English placeholders, translate [conceptKo, answerKo].
 export const redisStreamsTopicsKo: Record<string, TopicKo> = {
-  "streams vs lists and pubsub": ["스트림 vs 리스트 및 Pub/Sub","내구성 있는 추가 전용 이벤트 로그","Streams는 순수 Pub/Sub과 달리 이력을 보존하고 리플레이를 지원한다."], // hint: Streams keep history and support replay, unlike pure Pub/Sub.
+  "streams vs lists and pubsub": ["스트림 vs 리스트 및 Pub/Sub","내구성 있는 추가 전용 이벤트 로그","Streams는 순수 Pub/Sub과 달리 이력을 보존하고 리플레이를 지원한다."], // hint: Streams keep history and support replay, unlike fire-and-forget messaging.
   "XADD shape": ["XADD 형태","키 ID 필드-값 쌍","모든 엔트리는 ID와 하나 이상의 필드/값 쌍으로 구성된다."], // hint: Every entry has an ID and one or more field/value pairs.
   "stream ID semantics": ["스트림 ID 의미","밀리초와 시퀀스 번호","ID는 순서가 보장되며 일반적으로 서버 시간과 시퀀스 번호로 자동 생성된다."], // hint: IDs are ordered and normally generated from server time plus a sequence.
   "field/value entries": ["필드/값 엔트리","평면적인 필드-값 쌍","Streams는 JSON을 요구하지 않으며, JSON은 값으로 저장할 수 있다."], // hint: Streams do not require JSON, though JSON can be stored as a value.

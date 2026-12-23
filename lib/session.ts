@@ -1,4 +1,5 @@
 import type { DrillMode, LearningDomain, TrackId } from "@/data/dojoTypes";
+import { DRILL_MODES } from "@/lib/training";
 
 // Where the learner left off. Stored once for the whole app (not per domain) so
 // reopening the site lands on the last domain, track, and drill mode.
@@ -10,10 +11,8 @@ export type DojoSession = {
   mode: DrillMode;
 };
 
-const DRILL_MODES: DrillMode[] = ["pick", "reverse", "input", "debug"];
-
 export function isDrillMode(value: unknown): value is DrillMode {
-  return typeof value === "string" && (DRILL_MODES as string[]).includes(value);
+  return typeof value === "string" && (DRILL_MODES as readonly string[]).includes(value);
 }
 
 // Parses a stored session and drops anything that no longer matches a registered
@@ -37,6 +36,11 @@ export function parseSession(raw: string | null, domains: LearningDomain[]): Doj
   if (!track) return null;
 
   return { domainId: domain.id, trackId: track.id, mode: isDrillMode(mode) ? mode : "pick" };
+}
+
+// Opening another domain starts at its first track.
+export function defaultSession(domain: LearningDomain): DojoSession {
+  return { domainId: domain.id, trackId: domain.tracks[0].id, mode: "pick" };
 }
 
 export function serializeSession(session: DojoSession): string {

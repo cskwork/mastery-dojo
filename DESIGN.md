@@ -126,7 +126,7 @@ It replaced a KanaDojo-style look of rounded lavender cards floating on a scroll
 - Reverse video marks selection, the active item, the Continue action, and the `less`-style status bar.
 - Square corners everywhere; 1px rules; no shadows.
 - Gothic A1 for prose and display; Nanum Gothic Coding for page names, marks, counts, code, answer options, and the typed prompt.
-- Keyboard-first drilling: 1-4 choose, Enter checks or advances, H shows the hint.
+- Keyboard-first drilling: 1-4 choose, Enter checks or advances, H shows the hint and, pressed again, the answer.
 
 ## Colors
 
@@ -202,6 +202,18 @@ A `$` prompt line: raised-paper field, mono 1.125rem, focus outline on the whole
 
 ### Status bar
 The `less` status line: reverse video, tabular stats (XP, streak, accuracy, complete), a key hint on wide screens, and Home / Hint / Check-or-Next on the right. The primary action is the only filled color on the bar.
+
+### Practice rows
+On home, Review and Mock test are two hairline rows: name, one sentence of current state, and a reverse-video count only when reviews are due.
+
+### Choice row
+Radio groups (test scope, question count) use the ruled switch of the mode flags; the checked option is reverse video.
+
+### Results
+A display-size mono score, one filled action (retry missed), then the ruled track rows and a hairline list of missed questions with both answers.
+
+### Notice
+One ruled line for a state the learner must know (mode cleared, reviews due). Storage problems use the miss color on the border.
 
 ### Settings dialog
 Native `<dialog>` with a reverse-video title bar; rows of label + description + outline button. Reset asks for confirmation inline before clearing.

@@ -9,7 +9,7 @@ export const sparkChrome: FactoryChromeKo = {
   welcomeTitle: "SparkDojo에 오신 것을 환영합니다!",
   welcomeBody: "SparkDojo는 Apache Spark를 집중 드릴로 익히는 학습 플랫폼입니다. 기초 개념부터 전문가 수준까지 단계별로 훈련합니다.",
   subjectName: "Apache Spark",
-  footerMeta: "커뮤니티 제작 ~ spark bloom ~ Apache Spark 공식 문서 기반 ~ v0.1.18 (알파)",
+  footerMeta: "오픈소스 학습 프로젝트 · Apache Spark 공식 문서 기반",
   cards: {
     "spark-foundations": { label: "기초", summary: "세션, 프레임, 실행 계획" },
     "spark-sql": { label: "SQL", summary: "조인, 파일, 옵티마이저" },

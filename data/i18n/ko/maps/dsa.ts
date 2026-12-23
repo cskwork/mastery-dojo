@@ -9,7 +9,7 @@ export const dsaChrome: FactoryChromeKo = {
   welcomeTitle: "DSADojo에 오신 것을 환영합니다!",
   welcomeBody: "DSADojo는 자료구조와 알고리즘을 집중 드릴로 전환합니다. 기초부터 전문가 수준까지 단계별로 익힌다.",
   subjectName: "자료구조와 알고리즘",
-  footerMeta: "커뮤니티 제작 ~ 알고리즘 블룸 ~ 표준 레퍼런스 기반 ~ v0.1.18 (알파)",
+  footerMeta: "오픈소스 학습 프로젝트 · 표준 레퍼런스 기반",
   cards: {
     "dsa-foundations": { label: "기초", summary: "빅오, 배열, 탐색" },
     "dsa-structures": { label: "자료구조", summary: "트리, 힙, 그래프" },

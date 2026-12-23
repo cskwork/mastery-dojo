@@ -25,5 +25,5 @@ export const flinkDomain = createLearningDomain({
   ],
   tracks,
   drills,
-  footerMeta: "made by the community ~ flink bloom ~ Apache Flink docs aligned ~ v0.1.18 (alpha)"
+  footerMeta: "open source, Apache Flink docs aligned"
 });

@@ -23,7 +23,7 @@ describe("training logic", () => {
 
   it("records correct attempts as completed progress", () => {
     const drill = drills[0];
-    const progress = recordAttempt(emptyProgress, drill, true);
+    const progress = recordAttempt(emptyProgress, drill, true, { now: 0 });
 
     expect(progress.correct).toBe(1);
     expect(progress.completedIds).toContain(drill.id);
@@ -33,7 +33,7 @@ describe("training logic", () => {
 
   it("keeps missed drills incomplete and resets streak", () => {
     const drill = drills[1];
-    const progress = recordAttempt({ ...emptyProgress, streak: 3, bestStreak: 3 }, drill, false);
+    const progress = recordAttempt({ ...emptyProgress, streak: 3, bestStreak: 3 }, drill, false, { now: 0 });
 
     expect(progress.correct).toBe(0);
     expect(progress.completedIds).not.toContain(drill.id);
@@ -43,7 +43,7 @@ describe("training logic", () => {
 
   it("selects the next unseen drill for a track and mode", () => {
     const first = getNextDrill("foundations", "pick", emptyProgress);
-    const progress = recordAttempt(emptyProgress, first, true);
+    const progress = recordAttempt(emptyProgress, first, true, { now: 0 });
     const second = getNextDrill("foundations", "pick", progress);
 
     expect(second.id).not.toBe(first.id);
@@ -54,7 +54,7 @@ describe("training logic", () => {
   it("unlocks achievements from real progress thresholds", () => {
     const foundationDrills = drills.filter((drill) => drill.trackId === "foundations");
     const progress = [...foundationDrills, ...drills.filter((drill) => drill.trackId !== "foundations").slice(0, 4)].reduce(
-      (state, drill) => recordAttempt(state, drill, true),
+      (state, drill) => recordAttempt(state, drill, true, { now: 0 }),
       emptyProgress
     );
 

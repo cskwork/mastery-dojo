@@ -4,6 +4,8 @@
 
 > 현재 상태: **완료 (2026-06-06).** `npm run check`(tsc + vitest + next build) 통과. 12개 도메인 전체가 한국어 오버레이를 가지며, 드릴 단위(prompt/hint/explanation)까지 한국어로 렌더된다. 회귀 가드: `test/i18nCoverage.test.ts`가 모든 드릴의 prompt/hint/explanation에 한글이 포함됨을 강제한다(코드 토큰·명령어·공식 명칭은 언어 중립으로 한국어 문장 안에 보존). 아래 "남은 작업"은 모두 처리됨.
 
+> 2026-12-23: 한국어 화면에서는 보기와 정답도 한국어로 표시한다. 저장과 채점에 쓰는 값은 영어 그대로이고, 오버레이의 `labels`가 표시 문구만 바꾼다. 입력형은 두 언어를 모두 정답으로 인정한다. 화면 파일은 `MasteryDojoApp.tsx`와 화면별 파일로 나뉘었다.
+
 ## 설계 (확정)
 
 - 영어 데이터(`domains/*.ts`, `data/*Curriculum.ts`)가 **정본(canonical)**. 한국어는 **오버레이**로 병합.

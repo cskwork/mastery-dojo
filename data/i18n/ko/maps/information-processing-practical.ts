@@ -9,7 +9,7 @@ export const informationProcessingPracticalChrome: FactoryChromeKo = {
   welcomeTitle: "PracticalDojo에 오신 것을 환영합니다!",
   welcomeBody: "PracticalDojo는 정보처리기사 실기를 초급 기초부터 전문가 수준까지 집중 드릴로 학습할 수 있도록 구성했습니다.",
   subjectName: "정보처리기사 실기",
-  footerMeta: "커뮤니티 제작 ~ 실기 시험 블룸 ~ Q-Net 출제 범위 기반 ~ v0.1.18 (알파)",
+  footerMeta: "오픈소스 학습 프로젝트 · Q-Net 출제 범위 기반",
   cards: {
     "ip-foundations": { label: "기초", summary: "범위, 설계, SQL" },
     "ip-implementation": { label: "구현", summary: "코드, SQL, 배포" },

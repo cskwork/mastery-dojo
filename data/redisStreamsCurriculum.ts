@@ -846,7 +846,7 @@ export const curriculumTopics: CurriculumTopic[] = [
     level: 1,
     concept: "streams vs lists and pubsub",
     answer: "durable append-only event log",
-    hint: "Streams keep history and support replay, unlike pure Pub/Sub.",
+    hint: "Streams keep history and support replay, unlike fire-and-forget messaging.",
     explanation: "Redis Streams combine append-only history, IDs, range reads, blocking reads, and consumer groups."
   },
   {

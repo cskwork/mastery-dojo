@@ -44,14 +44,11 @@ export function createLearningDomain(input: DomainFactoryInput): LearningDomain 
       floatingActionLabel: input.floatingActionLabel ?? `Start ${input.subjectName} training`,
       welcomeTitle: `Welcome to ${input.primaryName}!`,
       welcomeBody: `${input.primaryName} turns ${input.subjectName} into focused drills from beginner foundations to expertise.`,
-      startTemplate: "To begin, pick a dojo below and start training {trackLabel} now!",
       cards: input.cards
     },
     training: {
       sidebarLabel: `${input.primaryName} navigation`,
       modeLabel: "Training mode",
-      welcomeTitleTemplate: "Welcome to the {trackTitle} dojo!",
-      welcomeBodyTemplate: "{trackFocus}. Train with short {subjectName} drills from beginner practice to expertise.",
       progressLabel: "Progress summary",
       actions: {
         home: "Home",

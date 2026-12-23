@@ -25,18 +25,13 @@ export const uiStrings = {
   toggleSound: { ko: "사운드 전환", en: "Toggle sound" },
   openSettings: { ko: "설정 열기", en: "Open settings" },
   closeSettings: { ko: "설정 닫기", en: "Close settings" },
-  collapseSidebar: { ko: "사이드바 접기", en: "Collapse sidebar" },
 
   // aria regions
   learningDomains: { ko: "학습 도메인", en: "Learning domains" },
   answerChoices: { ko: "보기", en: "Answer choices" },
-  communityLinks: { ko: "커뮤니티 링크", en: "Community links" },
-  siteLinks: { ko: "사이트 링크", en: "Site links" },
   trainingDojos: { ko: "훈련 도장", en: "training dojos" },
-  dojoLabel: { ko: "도장", en: "dojo" },
   progressViews: { ko: "진행 화면", en: "Progress views" },
   overallStatistics: { ko: "전체 통계", en: "Overall statistics" },
-  trackCompletion: { ko: "트랙 완료율", en: "Track completion" },
   currentStreakAria: { ko: "현재 연속 정답", en: "Current streak" },
   streakStatistics: { ko: "연속 정답 통계", en: "Streak statistics" },
   achievementsAria: { ko: "업적", en: "Achievements" },
@@ -105,6 +100,83 @@ export const uiStrings = {
   achHighAccuracyDesc: { ko: "10회 이상에서 85%+ 정확도를 유지하세요.", en: "Hold 85%+ accuracy across 10+ attempts." },
   achFullMasteryDesc: { ko: "도메인의 모든 드릴을 완료하세요.", en: "Complete every drill in the domain." },
 
+  // practice: reviews and tests
+  sectionPractice: { ko: "연습", en: "Practice" },
+  review: { ko: "복습", en: "Review" },
+  test: { ko: "모의 시험", en: "Mock test" },
+  reviewDue: { ko: "틀렸던 문제 {count}개를 다시 풀 차례입니다.", en: "{count} missed drills are ready to try again." },
+  reviewNone: { ko: "틀린 문제가 여기에 모이고, 간격을 두고 다시 나옵니다.", en: "Drills you miss collect here and come back after a growing gap." },
+  reviewLater: { ko: "지금 풀 문제는 없습니다. 다음 복습은 {when}입니다.", en: "Nothing is due now. Next review: {when}." },
+  reviewIntro: {
+    ko: "문제마다 바로 채점합니다. 맞히면 1일, 3일, 7일, 14일 뒤에 다시 나오고, 틀리면 처음부터 반복합니다.",
+    en: "Each answer is graded at once. A correct one returns after 1, 3, 7, then 14 days; a miss starts over."
+  },
+  testDesc: { ko: "여러 트랙에서 고르게 뽑아 끝까지 푼 뒤 한꺼번에 채점합니다.", en: "Questions from across the tracks, graded together at the end." },
+  testIntro: {
+    ko: "힌트 없이 풉니다. 결과는 마지막 문제를 제출한 뒤에 나오고, 틀린 문제는 복습에 들어갑니다. 중간에 나가도 이어서 풀 수 있습니다.",
+    en: "No hints. Results appear after the last question, and misses go to your review. You can leave and pick up where you stopped."
+  },
+  testScope: { ko: "범위", en: "Scope" },
+  testSize: { ko: "문항 수", en: "Questions" },
+  allTracks: { ko: "전체 트랙", en: "All tracks" },
+  startTest: { ko: "시험 시작", en: "Start test" },
+  startReview: { ko: "복습 시작", en: "Start review" },
+  resumeAt: { ko: "{done}/{total}까지 풀었습니다. 이어서 풀 수 있습니다.", en: "{done} of {total} answered. Pick up where you stopped." },
+  lastResult: { ko: "지난 결과: {total}문제 중 {correct}문제 정답", en: "Last result: {correct} of {total} correct" },
+  question: { ko: "문제", en: "Question" },
+  kind: { ko: "유형", en: "Type" },
+  dontKnow: { ko: "모르겠습니다", en: "I don't know" },
+  submitNext: { ko: "제출하고 다음", en: "Submit and next" },
+  submitLast: { ko: "제출하고 채점", en: "Submit and grade" },
+  seeResults: { ko: "결과 보기", en: "See results" },
+  restart: { ko: "새로 시작", en: "Start over" },
+  restartConfirm: { ko: "지금 세트를 버리고 새로 시작", en: "Discard this set and start over" },
+  resultScore: { ko: "{total}문제 중 {correct}문제를 맞혔습니다", en: "{correct} of {total} correct" },
+  resultByTrack: { ko: "트랙별 결과", en: "By track" },
+  resultMissed: { ko: "틀린 문제", en: "Missed questions" },
+  resultPerfect: { ko: "틀린 문제가 없습니다.", en: "Nothing missed." },
+  yourAnswer: { ko: "내 답", en: "Your answer" },
+  rightAnswer: { ko: "정답", en: "Answer" },
+  noAnswer: { ko: "답하지 않음", en: "Not answered" },
+  retryMissed: { ko: "틀린 문제 {count}개 다시 풀기", en: "Retry {count} missed" },
+  newTest: { ko: "새 시험", en: "New test" },
+  nextReview: { ko: "남은 복습 {count}개 풀기", en: "Review {count} more" },
+  reviewEmptyTitle: { ko: "지금 복습할 문제가 없습니다", en: "Nothing to review right now" },
+  dueNow: { ko: "지금", en: "now" },
+  missCount: { ko: "틀린 횟수 {count}", en: "missed {count}" },
+  keyHintsTest: { ko: "1–4 선택 · Enter 제출", en: "1–4 choose · Enter submit" },
+
+  // answering
+  revealAnswer: { ko: "정답 보기", en: "Show answer" },
+  feedbackRevealed: { ko: "정답 공개", en: "Answer" },
+  feedbackRepeat: { ko: "같은 답", en: "Same answer" },
+  repeatAnswer: { ko: "이미 확인한 답입니다. 기록에는 남지 않았습니다.", en: "You already tried that. Nothing was recorded." },
+  answerShape: { ko: "답의 모양", en: "Answer shape" },
+  initialsShown: { ko: "답의 모양에 첫 글자를 표시했습니다.", en: "The answer shape now shows first letters." },
+  eitherLanguage: { ko: "한국어와 영어 중 하나로 입력하세요.", en: "Type the answer." },
+  modeCleared: { ko: "이 모드의 {count}문제를 모두 풀었습니다. 여기서는 같은 문제가 반복됩니다.", en: "All {count} drills in this mode are cleared. They repeat from here." },
+  domainCleared: { ko: "이 과목의 모든 문제를 풀었습니다.", en: "Every drill in this subject is cleared." },
+  goToNext: { ko: "다음: {what}", en: "Next: {what}" },
+  changeSubject: { ko: "과목 바꾸기 ({count})", en: "Change subject ({count})" },
+
+  // saved data
+  backupTitle: { ko: "기록 백업", en: "Back up progress" },
+  backupDesc: { ko: "모든 과목의 기록을 파일로 옮깁니다. 가져온 기록은 지금 기록과 합칩니다.", en: "Move every subject's progress as a file. Imported progress is merged with yours." },
+  exportProgress: { ko: "내보내기", en: "Export" },
+  importProgress: { ko: "가져오기", en: "Import" },
+  exportEmpty: { ko: "아직 내보낼 기록이 없습니다.", en: "There is no progress to export yet." },
+  exportDone: { ko: "{count}개 과목의 기록을 파일로 저장했습니다.", en: "Saved a file with {count} subjects." },
+  importDone: { ko: "{count}개 과목의 기록을 합쳤습니다.", en: "Merged progress for {count} subjects." },
+  importInvalid: { ko: "MasteryDojo 백업 파일이 아닙니다. 내보내기로 만든 JSON 파일을 고르세요.", en: "That is not a MasteryDojo backup. Choose a JSON file made with Export." },
+  storageBlocked: {
+    ko: "브라우저가 저장을 막고 있어 이 탭을 닫으면 기록이 사라집니다. 설정에서 기록을 내보내 두세요.",
+    en: "This browser is blocking storage, so progress is lost when the tab closes. Export it in Settings."
+  },
+  damagedProgress: {
+    ko: "저장된 기록이 손상되어 읽을 수 없습니다. 새로 풀면 기록이 다시 시작되고, 손상된 원본은 브라우저에 따로 남깁니다.",
+    en: "Your saved progress is damaged and cannot be read. New answers start a fresh record; the damaged copy is kept in this browser."
+  },
+
   // manual shell (2026-09 redesign)
   manualTitle: { ko: "MasteryDojo 매뉴얼", en: "MasteryDojo Manual" },
   index: { ko: "목차", en: "Index" },
@@ -118,8 +190,10 @@ export const uiStrings = {
   startLabel: { ko: "시작하기", en: "Start" },
   modeSuffix: { ko: "모드", en: "mode" },
   drill: { ko: "드릴", en: "Drill" },
-  keyHints: { ko: "1–4 선택 · Enter 확인 · H 힌트", en: "1–4 choose · Enter check · H hint" },
-  keyHintsInput: { ko: "입력 후 Enter 확인 · H 힌트", en: "Type, then Enter to check · H hint" },
+  keyHints: { ko: "1–4 선택 · H 힌트, 한 번 더 누르면 정답", en: "1–4 choose · H hint, then answer" },
+  keyHintsReview: { ko: "1–4 선택", en: "1–4 choose" },
+  keyHintsTyped: { ko: "입력 후 Enter 제출", en: "Type, then Enter to submit" },
+  keyHintsInput: { ko: "입력 후 Enter 확인", en: "Type, then Enter to check" },
   keyHintsSolved: { ko: "Enter 다음 드릴", en: "Enter next drill" },
   emptyAnswer: {
     ko: "먼저 답을 고르거나 입력하세요. 기록에는 남지 않았습니다.",
@@ -152,6 +226,10 @@ export const uiStrings = {
     en: "Ink line drawing of an empty practice notebook with a pencil"
   }
 } as const satisfies Record<string, { ko: string; en: string }>;
+
+export function fillText(text: string, values: Record<string, string | number>): string {
+  return Object.entries(values).reduce((result, [key, value]) => result.replaceAll(`{${key}}`, String(value)), text);
+}
 
 export function t(key: UiStringKey, lang: Language): string {
   return uiStrings[key][lang];

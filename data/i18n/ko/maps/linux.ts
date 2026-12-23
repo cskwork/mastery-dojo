@@ -8,7 +8,7 @@ export const linuxChrome: FactoryChromeKo = {
   welcomeTitle: "리눅스 숙달의 길",
   welcomeBody: "실무 개발자와 시스템 관리자를 위한 리눅스 드릴. 셸 기초부터 커널 트레이싱까지 단계별로 익힌다.",
   subjectName: "리눅스",
-  footerMeta: "커뮤니티 제작 ~ 리눅스 블룸 ~ man 페이지 및 커널 문서 기반 ~ v0.1.18 (알파)",
+  footerMeta: "오픈소스 학습 프로젝트 · man 페이지 및 커널 문서 기반",
   cards: {
     "linux-foundations": { label: "셸 기초", summary: "경로, 파이프, 권한" },
     "linux-admin": { label: "시스템 관리", summary: "사용자, 서비스, 디스크" },

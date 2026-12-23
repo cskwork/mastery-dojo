@@ -48,7 +48,6 @@ export const redisStreamsDomain = {
     welcomeTitle: "Welcome to StreamsDojo!",
     welcomeBody:
       "StreamsDojo teaches Redis Streams through small drills for event producers, consumer groups, and reliable processing.",
-    startTemplate: "To begin, pick a dojo below and start training {trackLabel} now!",
     cards: [
       { id: "stream-foundations", mark: "x", label: "Basics", summary: "entries, IDs, reads" },
       { id: "stream-producers", mark: "add", label: "Producers", summary: "XADD, trim, shape" },
@@ -59,8 +58,6 @@ export const redisStreamsDomain = {
   training: {
     sidebarLabel: "StreamsDojo navigation",
     modeLabel: "Training mode",
-    welcomeTitleTemplate: "Welcome to the {trackTitle} dojo!",
-    welcomeBodyTemplate: "{trackFocus}. Train with short {subjectName} drills from beginner commands to reliable streams.",
     progressLabel: "Progress summary",
     actions: {
       home: "Home",
@@ -78,7 +75,7 @@ export const redisStreamsDomain = {
     ],
     communityAria: "Community",
     sourceAria: "Source",
-    meta: "made by the community ~ stream bloom ~ zen maru gothic ~ v0.1.18 (alpha)"
+    meta: "open source learning project"
   },
   achievements: {
     firstClear: "first-stream-entry",

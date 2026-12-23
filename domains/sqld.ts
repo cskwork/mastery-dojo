@@ -25,5 +25,5 @@ export const sqldDomain = createLearningDomain({
   ],
   tracks,
   drills,
-  footerMeta: "made by the community ~ SQLD bloom ~ DataQ scope aligned ~ v0.1.18 (alpha)"
+  footerMeta: "open source, DataQ scope aligned"
 });

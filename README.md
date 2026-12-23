@@ -11,11 +11,19 @@ The UI ships in Korean and English (Korean is the default); toggle the language 
 
 Both are built from the same static export (`output: "export"`). `NEXT_PUBLIC_BASE_PATH` sets the sub-directory base path for the GitHub Pages project site; it is empty for root hosts.
 
+## Practising
+
+- **Drills**: pick a subject and a track, then work through Pick, Reverse, Input, and Debug. Options are shuffled for every showing, and hints never name the answer. After a hint or a miss, "Show answer" reveals it and moves you on.
+- **Review**: every missed drill returns until you answer it on the first try, after 1, 3, 7, and 14 days.
+- **Mock test**: 10, 20, or 40 questions from one track or all of them, graded at the end with a per-track result.
+- **Saved progress** stays in the browser (`localStorage`). Settings can export every subject to a JSON file and merge such a file back in.
+- Each screen has its own address (`#/kafka`, `#/kafka/drill`, `#/kafka/review`, `#/kafka/test`, `#/kafka/progress`), so the back button and links work.
+
 ## Repo Shape
 
 This is one lightweight repo with two clear layers:
 
-- Base template shell: `app/`, `components/dojo/`, `lib/training.ts`, shared styles, and shared sound assets.
+- Base template shell: `app/`, `components/dojo/`, shared styles, and shared sound assets. Rules live in `lib/` without React and are unit tested: `training.ts` (grading, progress, review schedule), `question.ts` (what a learner may see before answering), `practice.ts` (reviews and tests), `progress.ts` (reading, migrating, and merging saved data), `route.ts`. `lib/browserStore.ts` is the only file that touches `localStorage`.
 - Domain conversions:
   - Python: `domains/python.ts` and `data/pythonCurriculum.ts`.
   - PostgreSQL: `domains/postgresql.ts` and `data/postgresqlCurriculum.ts`.

@@ -11,25 +11,28 @@ export type CurriculumTopic = {
   code?: string;
 };
 
-function compactAcceptedAnswer(answer: string): string[] {
-  const normalized = answer.toLowerCase();
-  const words = normalized.split(/\s+/).filter(Boolean);
-  return Array.from(new Set([normalized, words.slice(0, 3).join(" "), words.at(0) ?? normalized].filter(Boolean)));
+// Long answers may stop after three words. A single leading word is not enough:
+// "one" must not pass for "one public class per file".
+export function firstThreeWords(answer: string): string {
+  return answer.split(/\s+/).filter(Boolean).slice(0, 3).join(" ");
 }
 
-function choicesFor(answer: string, pool: string[]): string[] {
-  const choices = [answer, ...pool.filter((item) => item !== answer)].slice(0, 4);
+function compactAcceptedAnswer(answer: string): string[] {
+  const normalized = answer.toLowerCase();
+  return Array.from(new Set([normalized, firstThreeWords(normalized)]));
+}
 
-  while (choices.length < 4) {
-    choices.push(["Not the right tool", "A syntax-only detail", "A runtime guess", "An unrelated command"][choices.length]);
-  }
-
-  return choices;
+// The answer plus the three neighbours that follow it in the same track. The order here is
+// not the order on screen: lib/question.ts shuffles the options for every showing.
+function choicesFor(answer: string, trackPool: string[], start: number): string[] {
+  const rotated = [...trackPool.slice(start), ...trackPool.slice(0, start)];
+  return [answer, ...Array.from(new Set(rotated)).filter((item) => item !== answer).slice(0, 3)];
 }
 
 export function buildCurriculumDrills(prefix: string, topics: CurriculumTopic[]): LearningDrill[] {
-  return topics.flatMap((topic, index) => {
+  return topics.flatMap((topic) => {
     const trackTopics = topics.filter((item) => item.trackId === topic.trackId);
+    const position = trackTopics.indexOf(topic);
     const answerPool = trackTopics.map((item) => item.answer);
     const conceptPool = trackTopics.map((item) => item.concept);
 
@@ -43,7 +46,7 @@ export function buildCurriculumDrills(prefix: string, topics: CurriculumTopic[])
         prompt: `Choose the best answer for ${topic.concept}.`,
         answer: topic.answer,
         acceptedAnswers: compactAcceptedAnswer(topic.answer),
-        choices: choicesFor(topic.answer, answerPool.slice(index + 1).concat(answerPool.slice(0, index))),
+        choices: choicesFor(topic.answer, answerPool, position + 1),
         code: topic.code,
         hint: topic.hint,
         explanation: topic.explanation
@@ -57,8 +60,8 @@ export function buildCurriculumDrills(prefix: string, topics: CurriculumTopic[])
         prompt: `Which concept does this describe? ${topic.hint}`,
         answer: topic.concept,
         acceptedAnswers: compactAcceptedAnswer(topic.concept),
-        choices: choicesFor(topic.concept, conceptPool.slice(index + 1).concat(conceptPool.slice(0, index))),
-        hint: topic.explanation,
+        choices: choicesFor(topic.concept, conceptPool, position + 1),
+        hint: `Its key answer: ${topic.answer}.`,
         explanation: `${topic.concept}: ${topic.explanation}`
       },
       {
@@ -70,8 +73,9 @@ export function buildCurriculumDrills(prefix: string, topics: CurriculumTopic[])
         prompt: `Type the key answer for ${topic.concept}.`,
         answer: topic.answer,
         acceptedAnswers: compactAcceptedAnswer(topic.answer),
-        choices: choicesFor(topic.answer, answerPool.slice(index + 2).concat(answerPool.slice(0, index + 1))),
+        choices: choicesFor(topic.answer, answerPool, position + 2),
         code: topic.code,
+        scenario: topic.code ? undefined : topic.hint,
         hint: topic.hint,
         explanation: topic.explanation
       },
@@ -84,8 +88,9 @@ export function buildCurriculumDrills(prefix: string, topics: CurriculumTopic[])
         prompt: `What is the safest move in this ${topic.concept} scenario?`,
         answer: topic.answer,
         acceptedAnswers: compactAcceptedAnswer(topic.answer),
-        choices: choicesFor(topic.answer, answerPool.slice(index + 3).concat(answerPool.slice(0, index + 2))),
-        code: topic.code ?? `${topic.concept}\n${topic.hint}`,
+        choices: choicesFor(topic.answer, answerPool, position + 3),
+        code: topic.code,
+        scenario: topic.code ? undefined : topic.hint,
         hint: "Name the practice or tool that addresses the situation.",
         explanation: topic.explanation
       }

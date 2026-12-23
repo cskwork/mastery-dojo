@@ -25,5 +25,5 @@ export const sparkDomain = createLearningDomain({
   ],
   tracks,
   drills,
-  footerMeta: "made by the community ~ spark bloom ~ Apache Spark docs aligned ~ v0.1.18 (alpha)"
+  footerMeta: "open source, Apache Spark docs aligned"
 });

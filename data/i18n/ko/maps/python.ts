@@ -7,9 +7,9 @@ export const pythonChrome: FactoryChromeKo = {
     description: "KanaDojo에서 영감을 받은 파이썬 학습 앱 — 기초 문법부터 마스터리 드릴까지."
   },
   welcomeTitle: "PythonDojo에 오신 것을 환영합니다!",
-  welcomeBody: "PythonDojo는 KanaDojo와 Monkeytype에서 영감을 받아 커뮤니티가 만든 미려한 파이썬 학습 플랫폼입니다.",
+  welcomeBody: "PythonDojo는 KanaDojo와 Monkeytype에서 영감을 받은 파이썬 훈련 도구입니다. 짧은 문제를 풀고, 틀린 문제는 간격을 두고 다시 풉니다.",
   subjectName: "파이썬",
-  footerMeta: "커뮤니티가 만든 서비스 ~ sapphire bloom ~ zen maru gothic ~ v0.1.18 (알파)",
+  footerMeta: "오픈소스 학습 프로젝트",
   cards: {
     "foundations": { label: "기초", summary: "문법, 값, 분기" },
     "data": { label: "데이터", summary: "리스트, dict, 파일" },

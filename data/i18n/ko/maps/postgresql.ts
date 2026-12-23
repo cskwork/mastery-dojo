@@ -10,7 +10,7 @@ export const postgresqlChrome: FactoryChromeKo = {
   welcomeTitle: "PostgresDojo에 오신 것을 환영합니다!",
   welcomeBody: "PostgresDojo는 PostgreSQL을 집중 드릴로 전환해 SQL 유창성, 스키마 설계 판단력, 프로덕션 준비를 익힐 수 있도록 합니다.",
   subjectName: "PostgreSQL",
-  footerMeta: "커뮤니티 제작 ~ postgres bloom ~ zen maru gothic ~ v0.1.18 (알파)",
+  footerMeta: "오픈소스 학습 프로젝트",
   cards: {
     "pg-foundations": { label: "기초", summary: "테이블, 행, 필터" },
     "pg-querying": { label: "쿼리", summary: "조인, 그룹, 제한" },

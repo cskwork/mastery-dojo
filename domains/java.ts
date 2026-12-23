@@ -24,5 +24,5 @@ export const javaDomain = createLearningDomain({
   ],
   tracks,
   drills,
-  footerMeta: "made by the community ~ java bloom ~ official docs aligned ~ v0.1.18 (alpha)"
+  footerMeta: "open source, official docs aligned"
 });
