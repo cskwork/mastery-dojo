@@ -1,13 +1,15 @@
 // Korean overlay shapes. The English data in domains/*.ts and data/*Curriculum.ts
 // stays canonical; these provide the Korean prose merged in by lib/localize.ts.
-// Code tokens (answer, choices, code, acceptedAnswers) are language-neutral and
-// are never part of the overlay.
+// Values (answer, choices, code, acceptedAnswers) are language-neutral and are never
+// replaced. `labels` only changes how an answer or option is displayed.
 
 export type DrillTextKo = {
   concept?: string;
   prompt: string;
   hint: string;
   explanation: string;
+  scenario?: string;
+  labels?: Readonly<Record<string, string>>;
 };
 
 export type TrackTextKo = {

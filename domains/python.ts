@@ -51,8 +51,7 @@ export const pythonDomain = {
     floatingActionLabel: "Open command menu",
     welcomeTitle: "Welcome to PythonDojo!",
     welcomeBody:
-      "PythonDojo is an aesthetic, community-made platform for learning Python inspired by KanaDojo and Monkeytype.",
-    startTemplate: "To begin, pick a dojo below and start training {trackLabel} now!",
+      "PythonDojo is a Python drill trainer inspired by KanaDojo and Monkeytype. Answer short questions, and the ones you miss come back later.",
     cards: [
       { id: "foundations", mark: "py", label: "Basics", summary: "syntax, values, branches" },
       { id: "data", mark: "{ }", label: "Data", summary: "lists, dicts, files" },
@@ -63,9 +62,6 @@ export const pythonDomain = {
   training: {
     sidebarLabel: "PythonDojo navigation",
     modeLabel: "Training mode",
-    welcomeTitleTemplate: "Welcome to the {trackTitle} dojo!",
-    welcomeBodyTemplate:
-      "{trackFocus}. Train with small {subjectName} drills that move from beginner syntax toward mastery.",
     progressLabel: "Progress summary",
     actions: {
       home: "Home",
@@ -85,7 +81,7 @@ export const pythonDomain = {
     ],
     communityAria: "Community",
     sourceAria: "Source",
-    meta: "made by the community ~ sapphire bloom ~ zen maru gothic ~ v0.1.18 (alpha)"
+    meta: "open source learning project"
   },
   achievements: {
     firstClear: "first-clear",

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { defaultDomain, learningDomains } from "@/data/dojoDomain";
+import { defaultDomain } from "@/data/dojoDomain";
 import { withBasePath } from "@/lib/basePath";
+import { siteDescription as description, siteTitle as title } from "@/lib/site";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -16,15 +17,10 @@ export const viewport: Viewport = {
   ]
 };
 
-const subjectList = learningDomains.map((domain) => domain.subject.name).join(", ");
-
-const title = `MasteryDojo - 기술 도메인 ${learningDomains.length}종 학습 도장`;
-const description = `KanaDojo에서 영감을 받은 ${subjectList} 훈련 도장. 짧은 드릴과 타이핑 연습으로 초급부터 숙련까지.`;
-
 export const metadata: Metadata = {
   metadataBase: new URL("https://python-tutorial-pi.vercel.app"),
-  // Korean is the default language, so the static document title/description ship in Korean.
-  title,
+  // Korean is the default language, so the static description ships in Korean. The document
+  // title is rendered by each page, because it follows the open subject.
   description,
   openGraph: {
     type: "website",

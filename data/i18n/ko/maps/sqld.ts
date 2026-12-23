@@ -9,7 +9,7 @@ export const sqldChrome: FactoryChromeKo = {
   welcomeTitle: "SQLDDojo에 오신 것을 환영합니다!",
   welcomeBody: "SQLDDojo는 SQLD를 기초부터 전문가 수준까지 집중 드릴로 마스터할 수 있게 도와줍니다.",
   subjectName: "SQLD",
-  footerMeta: "커뮤니티 제작 ~ SQLD 블룸 ~ DataQ 시험 범위 기반 ~ v0.1.18 (알파)",
+  footerMeta: "오픈소스 학습 프로젝트 · DataQ 시험 범위 기반",
   cards: {
     "sqld-modeling": { label: "데이터 모델링", summary: "엔티티, 키, ERD" },
     "sqld-sql-basic": { label: "SQL 기본", summary: "SELECT, 조인, 그룹" },

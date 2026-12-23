@@ -9,7 +9,7 @@ export const flinkChrome: FactoryChromeKo = {
   welcomeTitle: "FlinkDojo에 오신 것을 환영합니다!",
   welcomeBody: "FlinkDojo는 Apache Flink를 집중 드릴로 전환합니다. 입문 기초부터 전문가 역량까지 단계별로 익힌다.",
   subjectName: "Apache Flink",
-  footerMeta: "커뮤니티 제작 ~ flink bloom ~ Apache Flink 공식 문서 기반 ~ v0.1.18 (알파)",
+  footerMeta: "오픈소스 학습 프로젝트 · Apache Flink 공식 문서 기반",
   cards: {
     "flink-foundations": { label: "기초", summary: "스트림, 시간, 윈도우" },
     "flink-sql-table": { label: "SQL", summary: "테이블, 커넥터, TVF" },

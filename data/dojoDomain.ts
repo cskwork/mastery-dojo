@@ -44,10 +44,6 @@ export function getDomainById(domainId: string): LearningDomainConfig {
   return learningDomains.find((domain) => domain.id === domainId) ?? defaultDomain;
 }
 
-export function fillDomainTemplate(template: string, values: Record<string, string | number>): string {
-  return Object.entries(values).reduce((text, [key, value]) => text.replaceAll(`{${key}}`, String(value)), template);
-}
-
 export function getTrackMark(domain: LearningDomainConfig, trackId: TrackId): string {
   return domain.trackMarks[trackId] ?? trackId.slice(0, 2).toLowerCase();
 }

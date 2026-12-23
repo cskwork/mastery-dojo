@@ -9,7 +9,7 @@ export const javaChrome: FactoryChromeKo = {
   welcomeTitle: "JavaDojo에 오신 것을 환영합니다!",
   welcomeBody: "JavaDojo는 자바를 집중 드릴로 익히는 플랫폼입니다. 기초 문법부터 전문가 수준까지 단계별로 학습할 수 있습니다.",
   subjectName: "자바",
-  footerMeta: "커뮤니티 제작 ~ java bloom ~ 공식 문서 기반 ~ v0.1.18 (알파)",
+  footerMeta: "오픈소스 학습 프로젝트 · 공식 문서 기반",
   cards: {
     "java-foundations": { label: "기초", summary: "JDK, 문법, 예외" },
     "java-oop-collections": { label: "객체", summary: "OOP, 제네릭, 컬렉션" },

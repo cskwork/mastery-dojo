@@ -48,7 +48,6 @@ export const postgresqlDomain = {
     welcomeTitle: "Welcome to PostgresDojo!",
     welcomeBody:
       "PostgresDojo turns PostgreSQL into focused drills for SQL fluency, schema judgment, and production readiness.",
-    startTemplate: "To begin, pick a dojo below and start training {trackLabel} now!",
     cards: [
       { id: "pg-foundations", mark: "sql", label: "Basics", summary: "tables, rows, filters" },
       { id: "pg-querying", mark: "join", label: "Queries", summary: "joins, groups, limits" },
@@ -59,8 +58,6 @@ export const postgresqlDomain = {
   training: {
     sidebarLabel: "PostgresDojo navigation",
     modeLabel: "Training mode",
-    welcomeTitleTemplate: "Welcome to the {trackTitle} dojo!",
-    welcomeBodyTemplate: "{trackFocus}. Train with short {subjectName} drills from beginner SQL to production mastery.",
     progressLabel: "Progress summary",
     actions: {
       home: "Home",
@@ -78,7 +75,7 @@ export const postgresqlDomain = {
     ],
     communityAria: "Community",
     sourceAria: "Source",
-    meta: "made by the community ~ postgres bloom ~ zen maru gothic ~ v0.1.18 (alpha)"
+    meta: "open source learning project"
   },
   achievements: {
     firstClear: "first-query",

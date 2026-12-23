@@ -39,6 +39,12 @@ export function useT(): (key: UiStringKey) => string {
   return (key: UiStringKey) => translate(key, lang);
 }
 
+// "내일", "in 3 days": when a scheduled review comes back.
+export function formatDue(due: number, now: number, lang: Language): string {
+  const days = Math.max(1, Math.ceil((due - now) / (24 * 60 * 60 * 1000)));
+  return new Intl.RelativeTimeFormat(lang, { numeric: "auto" }).format(days, "day");
+}
+
 // Closed set of track difficulty labels shared across domains.
 const LEVEL_LABELS_KO: Record<string, string> = {
   Beginner: "입문",

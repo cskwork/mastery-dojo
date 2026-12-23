@@ -10,7 +10,7 @@
 
 ## Domain Variant Boundary
 
-- Shared shell: `components/dojo/`, `lib/training.ts`, `app/`, shared styles, and shared sounds.
+- Shared shell: `components/dojo/`, `lib/` (rules, no React except `browserStore.ts` and `i18n.ts`), `app/`, shared styles, and shared sounds.
 - Domain registry and default selector: `data/dojoDomain.ts`.
 - Domain contracts: `data/dojoTypes.ts`.
 - Domain shell factory for new variants: `domains/domainFactory.ts`.
@@ -30,6 +30,12 @@
 6. Add or derive the required concepts in `data/curriculumRequirements.ts`; tests must fail if any required concept is missing from Pick, Reverse, Input, or Debug.
 7. Keep the KanaDojo interaction shell intact unless the task explicitly changes the template.
 8. Update README, `docs/curriculum-audit.md`, and `docs/changelog/changelog-YYYY-MM-DD.md`.
+
+## Saved Data
+
+- Read and write browser storage only through `lib/browserStore.ts`. Parse stored text with the functions in `lib/progress.ts`, `lib/practice.ts`, and `lib/session.ts`; they accept older formats.
+- Never rename a domain `storageKey` or a drill id: learners' progress points to them.
+- `choices[0]` is the right answer in generated data. Always render options through `presentDrill` in `lib/question.ts`, which shuffles them and hides text that names the answer.
 
 ## Verification
 

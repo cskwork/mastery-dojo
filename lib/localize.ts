@@ -38,13 +38,15 @@ function localizeDrill(drill: LearningDrill, overlay: DomainTextKo | undefined):
   const text = overlay?.drills[drill.id];
   if (!text) return drill;
 
-  // answer / choices / code / acceptedAnswers stay language-neutral.
+  // answer / choices / code / acceptedAnswers stay language-neutral; labels translate their display.
   return {
     ...drill,
     concept: text.concept ?? drill.concept,
     prompt: text.prompt,
     hint: text.hint,
-    explanation: text.explanation
+    explanation: text.explanation,
+    scenario: text.scenario ?? drill.scenario,
+    labels: text.labels
   };
 }
 
@@ -66,15 +68,12 @@ function localizeToKorean(domain: LearningDomain): LearningDomain {
       floatingActionLabel: overlay?.floatingActionLabel ?? `${domain.brand.primaryName} 훈련 시작`,
       welcomeTitle: overlay?.welcomeTitle ?? domain.home.welcomeTitle,
       welcomeBody: overlay?.welcomeBody ?? domain.home.welcomeBody,
-      startTemplate: "아래에서 도장을 선택하고 지금 {trackLabel} 훈련을 시작하세요!",
       cards: domain.home.cards.map((card) => localizeCard(card, overlay))
     },
     training: {
       ...domain.training,
       sidebarLabel: `${domain.brand.primaryName} 내비게이션`,
       modeLabel: "훈련 모드",
-      welcomeTitleTemplate: "{trackTitle} 도장에 오신 것을 환영합니다!",
-      welcomeBodyTemplate: "{trackFocus}. 초급부터 숙련까지 짧은 {subjectName} 드릴로 훈련하세요.",
       progressLabel: "진행 요약",
       actions: {
         home: uiStrings.home.ko,

@@ -25,5 +25,5 @@ export const kafkaDomain = createLearningDomain({
   ],
   tracks,
   drills,
-  footerMeta: "made by the community ~ kafka bloom ~ Apache Kafka docs aligned ~ v0.1.18 (alpha)"
+  footerMeta: "open source, Apache Kafka docs aligned"
 });

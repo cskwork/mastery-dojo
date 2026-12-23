@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { withBasePath } from "@/lib/basePath";
+import { useStored, writeItem } from "@/lib/browserStore";
 
 export type DojoSound = "tap" | "confirm" | "success" | "miss";
 
@@ -11,6 +12,9 @@ const soundSources: Record<DojoSound, string> = {
   success: "/sounds/monkeytype-pack/nk-creams/click4_11.opus",
   miss: "/sounds/monkeytype-pack/nk-creams/click4_22.opus"
 };
+
+const SOUND_STORAGE_KEY = "dojo-sound";
+const parseSound = (raw: string | null) => raw !== "off";
 
 function createAudio(src: string): HTMLAudioElement {
   const audio = new Audio(withBasePath(src));
@@ -24,8 +28,7 @@ function createPool(sound: DojoSound): HTMLAudioElement[] {
 }
 
 export function useDojoAudio() {
-  const [enabled, setEnabled] = useState(true);
-  const [ready, setReady] = useState(false);
+  const enabled = useStored(SOUND_STORAGE_KEY, parseSound);
   const pools = useRef<Partial<Record<DojoSound, HTMLAudioElement[]>>>({});
 
   useEffect(() => {
@@ -42,8 +45,8 @@ export function useDojoAudio() {
     pools.current[sound] = pool;
     const audio = pool.find((item) => item.paused) ?? pool[0];
     audio.currentTime = 0;
-    setReady(true);
-    void audio.play().catch(() => setReady(false));
+    // Browsers may refuse sound before the first gesture; training goes on without it.
+    void audio.play().catch(() => {});
   }, []);
 
   const play = useCallback(
@@ -55,8 +58,8 @@ export function useDojoAudio() {
 
   const toggleSound = useCallback(() => {
     playDirect(enabled ? "tap" : "confirm");
-    setEnabled((current) => !current);
+    writeItem(SOUND_STORAGE_KEY, enabled ? "off" : "on");
   }, [enabled, playDirect]);
 
-  return { enabled, ready, play, toggleSound };
+  return { enabled, play, toggleSound };
 }

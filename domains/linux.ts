@@ -24,5 +24,5 @@ export const linuxDomain = createLearningDomain({
   ],
   tracks,
   drills,
-  footerMeta: "made by the community ~ linux bloom ~ man-pages and kernel docs aligned ~ v0.1.18 (alpha)"
+  footerMeta: "open source, man-pages and kernel docs aligned"
 });

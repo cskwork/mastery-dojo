@@ -9,7 +9,7 @@ export const kafkaChrome: FactoryChromeKo = {
   welcomeTitle: "KafkaDojo에 오신 것을 환영합니다!",
   welcomeBody: "KafkaDojo는 Apache Kafka를 단계별 드릴로 익히는 학습 플랫폼입니다. 초급 기초부터 전문가 수준까지 집중적으로 다룹니다.",
   subjectName: "Apache Kafka",
-  footerMeta: "커뮤니티 제작 ~ kafka bloom ~ Apache Kafka 공식 문서 기반 ~ v0.1.18 (알파)",
+  footerMeta: "오픈소스 학습 프로젝트 · Apache Kafka 공식 문서 기반",
   cards: {
     "kafka-foundations": { label: "기초", summary: "토픽, 오프셋, 그룹" },
     "kafka-streaming": { label: "스트림", summary: "프로듀서, Connect, DSL" },

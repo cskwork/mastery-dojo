@@ -1,5 +1,5 @@
-import { PythonDojoApp } from "@/components/dojo/PythonDojoApp";
+import { MasteryDojoApp } from "@/components/dojo/MasteryDojoApp";
 
 export default function Home() {
-  return <PythonDojoApp />;
+  return <MasteryDojoApp />;
 }

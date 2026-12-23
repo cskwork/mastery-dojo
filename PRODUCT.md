@@ -16,7 +16,7 @@ web
 
 ## Product Purpose
 
-MasteryDojo turns a technical subject into a drill ladder. Each of 12 domains has four ordered tracks that run from beginner recognition to expertise, and each concept is drilled in four modes: Pick, Reverse, Input (typed answer), and Debug. Progress (XP, streak, accuracy, cleared drills, achievements) is stored per domain in the browser. Success means a learner clears drills steadily and can see how far through a domain they are.
+MasteryDojo turns a technical subject into a drill ladder. Each of 12 domains has four ordered tracks that run from beginner recognition to expertise, and each concept is drilled in four modes: Pick, Reverse, Input (typed answer), and Debug. Missed drills return in a spaced review (1, 3, 7, 14 days), and a mock test grades 10 to 40 questions at the end. Progress (XP, streak, accuracy, cleared drills, review schedule, achievements) is stored per domain in the browser. Success means a learner clears drills steadily and can see how far through a domain they are.
 
 ## Positioning
 
@@ -33,7 +33,7 @@ A KanaDojo / Monkeytype-style trainer applied to engineering curricula: the same
 - Domains: Python, PostgreSQL, Redis Streams, Spring Boot, Java, SQLD, Information Processing Practical (정보처리기사 실기), Linux, Apache Kafka, Apache Spark, Apache Flink, Data Structures and Algorithms.
 - Shared shell must stay domain-agnostic: subject names, marks, storage keys, and footer text come from domain modules (AGENTS.md).
 - Per-domain storage keys must stay stable so existing learners keep their progress.
-- Light and dark themes, sound on/off, KO/EN language, reset progress.
+- Light and dark themes, sound on/off, KO/EN language, reset progress, export and import of progress as a JSON file.
 - No analytics, accounts, or server features.
 
 ## Brand Commitments

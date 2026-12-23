@@ -1,13 +1,13 @@
 ---
 version: 1
 slug: "components-dojo-pythondojoapp-tsx"
-primary_target: "components/dojo/PythonDojoApp.tsx"
+primary_target: "components/dojo/MasteryDojoApp.tsx"
 related_targets: ["app/globals.css"]
 ---
 
 # Surface brief: MasteryDojo app shell (home, dojo, progress, settings)
 
-Scope: the whole single-page app in `components/dojo/PythonDojoApp.tsx` and `app/globals.css`. Visitor mode: **Operate** (the learner completes drills).
+Scope: the whole single-page app in `components/dojo/MasteryDojoApp.tsx` and `app/globals.css`. Visitor mode: **Operate** (the learner completes drills).
 
 Audience and job: Korean-first developers and certification students clearing short drills on laptop or phone. Task: pick a domain and track, answer drills in four modes, see honest progress, resume later. Constraints: domain-agnostic shell, stable storage keys, KO/EN, light and dark.
 

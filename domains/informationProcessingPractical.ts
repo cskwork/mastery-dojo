@@ -26,5 +26,5 @@ export const informationProcessingPracticalDomain = createLearningDomain({
   ],
   tracks,
   drills,
-  footerMeta: "made by the community ~ practical exam bloom ~ Q-Net scope aligned ~ v0.1.18 (alpha)"
+  footerMeta: "open source, Q-Net scope aligned"
 });

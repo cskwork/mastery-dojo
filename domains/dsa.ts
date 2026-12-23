@@ -25,5 +25,5 @@ export const dsaDomain = createLearningDomain({
   ],
   tracks,
   drills,
-  footerMeta: "made by the community ~ algorithm bloom ~ canonical refs aligned ~ v0.1.18 (alpha)"
+  footerMeta: "open source, canonical refs aligned"
 });

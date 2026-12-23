@@ -21,6 +21,10 @@ export type LearningDrill = {
   acceptedAnswers?: string[];
   choices: string[];
   code?: string;
+  // Plain-language situation shown above the options when the drill has no code.
+  scenario?: string;
+  // Display text by canonical value, for languages where options are translated.
+  labels?: Readonly<Record<string, string>>;
   hint: string;
   explanation: string;
 };
@@ -56,14 +60,11 @@ export type LearningDomain = {
     floatingActionLabel: string;
     welcomeTitle: string;
     welcomeBody: string;
-    startTemplate: string;
     cards: DojoCardConfig[];
   };
   training: {
     sidebarLabel: string;
     modeLabel: string;
-    welcomeTitleTemplate: string;
-    welcomeBodyTemplate: string;
     progressLabel: string;
     actions: {
       home: string;

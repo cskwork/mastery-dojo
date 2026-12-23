@@ -9,7 +9,7 @@ export const springBootChrome: FactoryChromeKo = {
   welcomeTitle: "SpringBootDojo에 오신 것을 환영합니다!",
   welcomeBody: "SpringBootDojo는 Spring Boot를 초급 기초부터 전문가 수준까지 집중 드릴로 익힐 수 있게 구성된 학습 플랫폼입니다.",
   subjectName: "Spring Boot",
-  footerMeta: "커뮤니티 제작 ~ spring bloom ~ 공식 문서 기반 ~ v0.1.18 (알파)",
+  footerMeta: "오픈소스 학습 프로젝트 · 공식 문서 기반",
   cards: {
     "spring-foundations": { label: "기초", summary: "설정, 빈, 설정값" },
     "spring-web-data": { label: "웹 데이터", summary: "REST, JPA, 트랜잭션" },
