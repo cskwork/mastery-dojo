@@ -1,3 +1,4 @@
+import { phraseWithGap } from "@/data/blanks";
 import type { LearningDrill } from "@/data/dojoTypes";
 import { shuffle } from "@/lib/random";
 
@@ -18,6 +19,8 @@ export type Question = {
   concept: string | null;
   options: QuestionOption[];
   answerLabel: string;
+  // The key idea of a typed question with one word left out, or null when all of it is typed.
+  phrase: string | null;
 };
 
 export const BLANK = "____";
@@ -78,20 +81,26 @@ export function labelFor(drill: LearningDrill, value: string): string {
   return drill.labels?.[value] ?? value;
 }
 
+export function gapPhrase(drill: LearningDrill): string | null {
+  return drill.missing ? phraseWithGap(labelFor(drill, drill.answer), drill.missing) : null;
+}
+
 export function presentDrill(drill: LearningDrill, seed: string): Question {
   const answerLabel = labelFor(drill, drill.answer);
   const isReverse = drill.mode === "reverse";
-  const names = [drill.answer, answerLabel];
+  const names = [drill.answer, answerLabel, ...(drill.missing ? [drill.missing] : [])];
   const secret = isReverse ? [...names, ...names.flatMap(pairParts)] : names;
 
   return {
     drill,
     prompt: isReverse ? conceal(drill.prompt, secret) : drill.prompt,
-    scenario: drill.scenario ? conceal(drill.scenario, secret) : undefined,
+    // The scenario of a Debug drill is a question with somebody's answer. Both must stay readable.
+    scenario: drill.scenario && drill.mode !== "debug" ? conceal(drill.scenario, secret) : drill.scenario,
     hint: conceal(drill.hint, secret),
     concept: isReverse || conceal(drill.concept, secret) !== drill.concept ? null : drill.concept,
     options: shuffle(drill.choices, `${seed}:${drill.id}`).map((value) => ({ value, label: labelFor(drill, value) })),
-    answerLabel
+    answerLabel,
+    phrase: gapPhrase(drill)
   };
 }
 

@@ -6,7 +6,13 @@ import { t as translate, type UiStringKey } from "@/data/i18n/uiStrings";
 export type Language = "ko" | "en";
 
 export const LANGUAGES: Language[] = ["ko", "en"];
+export const LANGUAGE_NAMES: Record<Language, string> = { ko: "한국어", en: "English" };
 export const DEFAULT_LANGUAGE: Language = "ko";
+// Korean for Korean browsers, English for everyone else, until the learner picks one.
+export function languageForBrowser(browserLanguage: string): Language {
+  return /^ko\b/i.test(browserLanguage) ? "ko" : "en";
+}
+
 export const LANGUAGE_STORAGE_KEY = "dojo-language";
 
 export function isLanguage(value: unknown): value is Language {

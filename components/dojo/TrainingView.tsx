@@ -2,13 +2,16 @@
 
 import { ArrowRight } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { solvedNote, typedNote } from "@/components/dojo/answerNotes";
 import { QuestionBlock, noFeedback, type Feedback, type OptionState } from "@/components/dojo/QuestionBlock";
 import { getTrack, modeLabelKey, modeOptions } from "@/components/dojo/shared";
 import type { DojoSound } from "@/components/dojo/useDojoAudio";
 import { useDrillKeys } from "@/components/dojo/useDrillKeys";
 import { getTrackMark, type DrillMode, type LearningDomain, type LearningDrill, type TrackId } from "@/data/dojoDomain";
 import { fillText } from "@/data/i18n/uiStrings";
+import { readItem, writeItem } from "@/lib/browserStore";
 import { useT } from "@/lib/i18n";
+import { placeStorageKey, resumePlace, serializePlace } from "@/lib/place";
 import { presentDrill } from "@/lib/question";
 import {
   countCleared,
@@ -61,11 +64,15 @@ export function TrainingView({ trackId, domain, mode, progress, paused, onHome, 
   const t = useT();
   const modeDrills = useMemo(() => getTrackDrills(trackId, mode, domain), [trackId, domain, mode]);
   // The drill on screen is fixed when it opens, so saving an answer cannot swap it.
-  const [showing, setShowing] = useState(() => ({ drillId: getNextDrill(trackId, mode, progress, domain).id, seed: String(Date.now()) }));
+  const [showing, setShowing] = useState(() =>
+    resumePlace(readItem(placeStorageKey(domain.id)), trackId, mode, progress, domain, String(Date.now()))
+  );
   const [answer, setAnswer] = useState("");
   const [tried, setTried] = useState<string[]>([]);
   const [outcome, setOutcome] = useState<Outcome>("open");
   const [notice, setNotice] = useState<"empty" | "repeat" | "miss" | null>(null);
+  // The answer that was checked last, which the feedback is about.
+  const [checked, setChecked] = useState("");
   const [hintVisible, setHintVisible] = useState(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
@@ -74,7 +81,15 @@ export function TrainingView({ trackId, domain, mode, progress, paused, onHome, 
   const track = getTrack(domain, trackId);
   const cleared = countCleared(modeDrills, progress);
   const closed = outcome !== "open";
-  const canReveal = !closed && (hintVisible || tried.length > 0);
+  // Several exact words are only fair to ask for with their first letters. Nothing is left to hint then.
+  const lettersGiven = drill.mode === "input" && (!!question.phrase || (question.answerLabel.includes(" ") && !!question.scenario));
+  const canReveal = !closed && (hintVisible || lettersGiven || tried.length > 0);
+  const canSkip = closed || (drill.mode !== "input" && tried.length > 0);
+
+  useEffect(() => {
+    const key = placeStorageKey(domain.id);
+    writeItem(key, serializePlace(readItem(key), trackId, mode, showing));
+  }, [domain.id, trackId, mode, showing]);
 
   // Put the caret in the answer field on pointer devices; on touch screens this would
   // pop the keyboard over the question.
@@ -85,7 +100,7 @@ export function TrainingView({ trackId, domain, mode, progress, paused, onHome, 
 
   function submitAnswer(value: string) {
     if (closed) return;
-    const key = drill.mode === "input" ? normalizeAnswer(value) : value;
+    const key = drill.mode !== "input" ? value : drill.exactCase ? value.trim() : normalizeAnswer(value);
     if (isBlankAnswer(value)) {
       play("tap");
       setNotice("empty");
@@ -102,6 +117,7 @@ export function TrainingView({ trackId, domain, mode, progress, paused, onHome, 
     onAttempt(drill, correct, tried.length === 0);
     if (correct) setOutcome("solved");
     else setTried([...tried, key]);
+    setChecked(value);
     setNotice(correct ? null : "miss");
   }
 
@@ -139,6 +155,7 @@ export function TrainingView({ trackId, domain, mode, progress, paused, onHome, 
     if (action.type === "choose") chooseAnswer(question.options[action.index].value);
     else if (action.type === "hint") help();
     else if (action.type === "next") advance();
+    else if (canSkip) advance();
     else submitAnswer(drill.mode === "input" ? answer : "");
   });
 
@@ -146,9 +163,15 @@ export function TrainingView({ trackId, domain, mode, progress, paused, onHome, 
   const hintText = drill.mode === "input" && question.scenario ? t("initialsShown") : question.hint;
 
   function currentFeedback(): Feedback {
-    if (outcome === "solved") return { tone: "correct", label: t("feedbackCorrect"), text: drill.explanation };
+    if (outcome === "solved") return { tone: "correct", label: t("feedbackCorrect"), text: drill.explanation, more: solvedNote(t, question, checked) };
     if (outcome === "revealed") return { tone: "hint", label: t("feedbackRevealed"), text: drill.explanation };
-    if (notice === "miss") return { tone: "miss", label: t("feedbackMiss"), text: hintText };
+    if (notice === "miss") {
+      const typed = drill.mode === "input";
+      const note = typed ? typedNote(t, question, checked) : drill.choiceNotes?.[checked];
+      // The reason belongs to the chosen option. The hint says what the question is about.
+      const about = typed || hintText === note ? "" : `${hintText} `;
+      return { tone: "miss", label: t("feedbackMiss"), text: note ?? (lettersGiven ? t("shapeMiss") : hintText), more: about + t(typed ? "afterMissTyped" : "afterMiss") };
+    }
     if (notice === "empty") return { tone: "empty", label: t("feedbackEmpty"), text: t("emptyAnswer") };
     if (notice === "repeat") return { tone: "empty", label: t("feedbackRepeat"), text: t("repeatAnswer") };
     return hintVisible ? { tone: "hint", label: t("hint"), text: hintText } : noFeedback;
@@ -160,25 +183,24 @@ export function TrainingView({ trackId, domain, mode, progress, paused, onHome, 
   }
 
   const next = cleared === modeDrills.length ? findNextOpenMode(trackId, mode, progress, domain) : null;
-  const keyHint = closed ? t("keyHintsSolved") : drill.mode === "input" ? t("keyHintsInput") : t("keyHints");
+  const keyHint = closed ? t("keyHintsSolved") : canSkip ? t("keyHintsMissed") : drill.mode === "input" ? t("keyHintsInput") : t("keyHints");
 
   return (
     <>
-      <header className="md-track-head">
+      <header className="md-track-head md-drill-head">
         <h1>
           <span className="md-mark">{getTrackMark(domain, track.id)}</span>
           {track.title}
         </h1>
-        <p>{track.focus}</p>
+        <ModeFlags
+          activeMode={mode}
+          domain={domain}
+          onModeChange={(nextMode) => {
+            play("tap");
+            onOpenMode(trackId, nextMode);
+          }}
+        />
       </header>
-      <ModeFlags
-        activeMode={mode}
-        domain={domain}
-        onModeChange={(nextMode) => {
-          play("tap");
-          onOpenMode(trackId, nextMode);
-        }}
-      />
       {cleared === modeDrills.length ? (
         <div className="md-notice">
           <p>{next ? fillText(t("modeCleared"), { count: modeDrills.length }) : t("domainCleared")}</p>
@@ -199,7 +221,7 @@ export function TrainingView({ trackId, domain, mode, progress, paused, onHome, 
         ]}
         answer={answer}
         locked={closed}
-        showInitials={hintVisible || tried.length > 0}
+        showInitials={hintVisible || lettersGiven || tried.length > 0}
         showAnswer={outcome === "revealed"}
         optionState={optionState}
         isOptionSpent={(value) => tried.includes(value)}
@@ -241,8 +263,9 @@ export function TrainingView({ trackId, domain, mode, progress, paused, onHome, 
               {domain.training.actions.check}
             </button>
           ) : (
-            // Choosing an option already checks it, so this button only ever moves on.
-            <button type="button" className="primary" disabled={!closed} onClick={advance}>
+            // Choosing an option already checks it, so this button only ever moves on. A miss is
+            // already in the review, so it does not hold the learner back.
+            <button type="button" className="primary" disabled={!canSkip} onClick={advance}>
               {domain.training.actions.next}
             </button>
           )}

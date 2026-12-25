@@ -6,8 +6,6 @@ export const flinkChrome: FactoryChromeKo = {
     title: "FlinkDojo - Apache Flink 기초부터 전문가까지",
     description: "KanaDojo 스타일의 Apache Flink 드릴 — DataStream 기초부터 상태 기반 연산까지."
   },
-  welcomeTitle: "FlinkDojo에 오신 것을 환영합니다!",
-  welcomeBody: "FlinkDojo는 Apache Flink를 집중 드릴로 전환합니다. 입문 기초부터 전문가 역량까지 단계별로 익힌다.",
   subjectName: "Apache Flink",
   footerMeta: "오픈소스 학습 프로젝트 · Apache Flink 공식 문서 기반",
   cards: {

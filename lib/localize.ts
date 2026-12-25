@@ -1,6 +1,8 @@
 import type { DojoCardConfig, LearningDomain, LearningDrill, LearningTrack } from "@/data/dojoTypes";
+import { choiceNotesFor } from "@/data/choiceNotes";
 import { domainTextKo } from "@/data/i18n/ko";
 import type { DomainTextKo } from "@/data/i18n/types";
+import { ko } from "@/data/questions/types";
 import { localizeLevel, type Language } from "@/lib/i18n";
 import { uiStrings } from "@/data/i18n/uiStrings";
 
@@ -38,7 +40,7 @@ function localizeDrill(drill: LearningDrill, overlay: DomainTextKo | undefined):
   const text = overlay?.drills[drill.id];
   if (!text) return drill;
 
-  // answer / choices / code / acceptedAnswers stay language-neutral; labels translate their display.
+  // answer / choices / acceptedAnswers stay language-neutral; labels translate their display.
   return {
     ...drill,
     concept: text.concept ?? drill.concept,
@@ -46,7 +48,10 @@ function localizeDrill(drill: LearningDrill, overlay: DomainTextKo | undefined):
     hint: text.hint,
     explanation: text.explanation,
     scenario: text.scenario ?? drill.scenario,
-    labels: text.labels
+    code: text.code ?? drill.code,
+    missing: text.missing,
+    labels: text.labels,
+    choiceNotes: text.choiceNotes ?? choiceNotesFor(drill, ko)
   };
 }
 
@@ -61,13 +66,14 @@ function localizeToKorean(domain: LearningDomain): LearningDomain {
       title: overlay?.metadata?.title ?? domain.metadata.title,
       description: overlay?.metadata?.description ?? domain.metadata.description
     },
+    brand: { ...domain.brand, secondaryName: subjectName },
     subject: { ...domain.subject, name: subjectName },
     home: {
       ...domain.home,
       ariaLabel: `${domain.brand.primaryName} 홈`,
       floatingActionLabel: overlay?.floatingActionLabel ?? `${domain.brand.primaryName} 훈련 시작`,
-      welcomeTitle: overlay?.welcomeTitle ?? domain.home.welcomeTitle,
-      welcomeBody: overlay?.welcomeBody ?? domain.home.welcomeBody,
+      welcomeTitle: overlay?.welcomeTitle ?? `짧은 문제로 익히는 ${subjectName}`,
+      welcomeBody: overlay?.welcomeBody ?? "답을 고르면 바로 채점하고 이유를 알려 줍니다. 틀린 문제는 복습에 모였다가 간격을 두고 다시 나옵니다.",
       cards: domain.home.cards.map((card) => localizeCard(card, overlay))
     },
     training: {
@@ -95,6 +101,11 @@ function localizeToKorean(domain: LearningDomain): LearningDomain {
     tracks: domain.tracks.map((track) => localizeTrack(track, overlay)),
     drills: domain.drills.map((drill) => localizeDrill(drill, overlay))
   };
+}
+
+// What a subject is called in lists that show every domain.
+export function subjectLabel(domain: LearningDomain, lang: Language): string {
+  return (lang === "ko" ? domainTextKo[domain.id]?.subjectName : undefined) ?? domain.brand.secondaryName;
 }
 
 // Returns a fully localized copy of the domain. English is the canonical source,

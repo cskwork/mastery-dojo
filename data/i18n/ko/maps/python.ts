@@ -6,8 +6,7 @@ export const pythonChrome: FactoryChromeKo = {
     title: "PythonDojo - 초급부터 마스터리까지 파이썬 학습",
     description: "KanaDojo에서 영감을 받은 파이썬 학습 앱 — 기초 문법부터 마스터리 드릴까지."
   },
-  welcomeTitle: "PythonDojo에 오신 것을 환영합니다!",
-  welcomeBody: "PythonDojo는 KanaDojo와 Monkeytype에서 영감을 받은 파이썬 훈련 도구입니다. 짧은 문제를 풀고, 틀린 문제는 간격을 두고 다시 풉니다.",
+  welcomeBody: "답을 고르면 바로 채점하고 이유를 알려 줍니다. 틀린 문제는 복습에 모였다가 간격을 두고 다시 나옵니다. KanaDojo와 Monkeytype에서 영감을 받았습니다.",
   subjectName: "파이썬",
   footerMeta: "오픈소스 학습 프로젝트",
   cards: {
@@ -50,7 +49,7 @@ export const pythonBaseDrills: Record<string, DrillTextKo> = {
   "mastery-async": { concept: "async", prompt: "`async` 함수 내부에서 `await`는 무엇을 합니까?", hint: "`await`는 이벤트 루프와 협력합니다.", explanation: "`await`는 대기 중인 연산이 완료될 때까지 다른 작업이 실행될 수 있도록 합니다." },
   "mastery-big-o": { concept: "복잡도", prompt: "평균적으로 `O(1)` 조회가 가능한 방식은 무엇입니까?", hint: "해시 테이블은 빠른 키 조회를 위해 설계되었습니다.", explanation: "파이썬 `dict` 조회는 해싱을 사용하므로 평균 상수 시간입니다." },
   "mastery-dataclass": { concept: "데이터클래스", prompt: "단순 데이터 객체에 `__init__`과 `__repr__`을 자동 생성하는 데코레이터는 무엇입니까?", hint: "`dataclasses` 모듈에서 제공합니다.", explanation: "`@dataclass`는 일반 데이터 컨테이너의 상용구를 줄여 줍니다." },
-  "foundations-bool-logic": { concept: "불리언 논리", prompt: "`ready`의 값은 무엇입니까?", hint: "두 비교 모두 참입니다.", explanation: "`age >= 18`은 참이고 `age < 65`도 참이므로 `and` 표현식은 `True`입니다." },
+  "foundations-bool-logic": { concept: "불리언 논리", prompt: "`ready`의 값은 무엇입니까?", hint: "두 비교가 모두 참입니다.", explanation: "`age >= 18`은 참이고 `age < 65`도 참이므로 `and` 표현식은 `True`입니다." },
   "foundations-none": { concept: "None", prompt: "의미 있는 결과가 없음을 나타내는 값은 무엇입니까?", hint: "파이썬의 null에 해당하는 싱글턴입니다.", explanation: "`None`은 이름이나 함수에 반환할 의미 있는 값이 없을 때 사용합니다." },
   "foundations-fstring": { concept: "f-string", prompt: "`label`에 담긴 값은 무엇입니까?", hint: "f-string은 중괄호 안에 현재 값을 삽입합니다.", explanation: "중괄호가 Ada와 3으로 대체되어 문자열 `Ada: 3`이 만들어집니다." },
   "foundations-debug-equality": { concept: "비교 연산자", prompt: "이 조건문을 어떻게 고쳐야 합니까?", hint: "할당과 동등 비교는 다른 연산입니다.", explanation: "조건식은 `==`으로 값을 비교해야 합니다. 단일 `=`는 값을 할당합니다." },

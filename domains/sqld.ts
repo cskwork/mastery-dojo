@@ -6,9 +6,10 @@ export const sqldDomain = createLearningDomain({
   title: "SQLDDojo - Learn SQLD from Beginner to Expertise",
   description: "KanaDojo-inspired SQLD drills aligned to the official DataQ SQL Developer exam scope.",
   primaryName: "SQLDDojo",
-  secondaryName: "SQLD",
+  secondaryName: "Korean exam: SQL Developer",
   subjectName: "SQLD",
   subjectAdjective: "SQL Developer exam",
+  welcomeTitle: "Practice for SQLD, Korea's SQL Developer exam, in short questions.",
   storageKey: "sqld-dojo-progress-v1",
   tokenPool: ["SELECT", "JOIN", "NULL", "GROUP", "ERD", "DDL", "DCL", "TCL", "ROLLUP", "CUBE", "KEY", "60pt"],
   trackMarks: {

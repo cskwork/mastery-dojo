@@ -7,8 +7,6 @@ export const postgresqlChrome: FactoryChromeKo = {
     title: "PostgresDojo - 초급부터 전문가까지 PostgreSQL 학습",
     description: "KanaDojo에서 영감을 받은 PostgreSQL 학습 앱 — SQL 기초부터 프로덕션 전문성까지."
   },
-  welcomeTitle: "PostgresDojo에 오신 것을 환영합니다!",
-  welcomeBody: "PostgresDojo는 PostgreSQL을 집중 드릴로 전환해 SQL 유창성, 스키마 설계 판단력, 프로덕션 준비를 익힐 수 있도록 합니다.",
   subjectName: "PostgreSQL",
   footerMeta: "오픈소스 학습 프로젝트",
   cards: {

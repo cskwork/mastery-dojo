@@ -10,7 +10,7 @@ web
 
 ## Users
 
-- Korean-speaking developers and students (Korean is the default UI language, English is a toggle) who want short, repeatable practice on a technical subject. **[inferred]**
+- Korean-speaking developers and students (the first visit follows the browser language; one button switches between Korean and English) who want short, repeatable practice on a technical subject. **[inferred]**
 - Typical scenes: exam preparation for Korean certifications (SQLD, 정보처리기사 실기), ramping up on a stack at work (Python, PostgreSQL, Spring Boot, Java, Kafka, Spark, Flink, Redis Streams, Linux), or interview prep (DSA). **[inferred from the domain list]**
 - Sessions are short and frequent, on a laptop at a desk or on a phone in transit. **[inferred]**
 

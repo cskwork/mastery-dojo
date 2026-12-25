@@ -7,8 +7,6 @@ export const redisStreamsChrome: FactoryChromeKo = {
     title: "StreamsDojo - 초급부터 전문가까지 Redis Streams 학습",
     description: "KanaDojo에서 영감을 받은 Redis Streams 학습 앱 — XADD 기초부터 안정적인 스트림 시스템까지."
   },
-  welcomeTitle: "StreamsDojo에 오신 것을 환영합니다!",
-  welcomeBody: "StreamsDojo는 이벤트 프로듀서, 컨슈머 그룹, 안정적인 처리를 위한 짧은 드릴로 Redis Streams를 가르칩니다.",
   subjectName: "Redis Streams",
   footerMeta: "오픈소스 학습 프로젝트",
   cards: {

@@ -10,7 +10,7 @@ export const redisStreamsDomain = {
   },
   brand: {
     primaryName: "StreamsDojo",
-    secondaryName: "Redis",
+    secondaryName: "Redis Streams",
     displayName: "StreamsDojo"
   },
   subject: {
@@ -45,9 +45,9 @@ export const redisStreamsDomain = {
   home: {
     ariaLabel: "StreamsDojo home",
     floatingActionLabel: "Start Redis Streams training",
-    welcomeTitle: "Welcome to StreamsDojo!",
+    welcomeTitle: "Learn Redis Streams in short questions.",
     welcomeBody:
-      "StreamsDojo teaches Redis Streams through small drills for event producers, consumer groups, and reliable processing.",
+      "Pick an answer and see at once why it is right or wrong. Questions you miss collect in Review and come back later.",
     cards: [
       { id: "stream-foundations", mark: "x", label: "Basics", summary: "entries, IDs, reads" },
       { id: "stream-producers", mark: "add", label: "Producers", summary: "XADD, trim, shape" },
@@ -63,7 +63,7 @@ export const redisStreamsDomain = {
       home: "Home",
       hint: "Hint",
       check: "Check answer",
-      next: "Next drill"
+      next: "Next question"
     }
   },
   footer: {

@@ -162,8 +162,8 @@ Restrained: two neutral grounds, one ink per ground, one ultramarine literal col
 
 ### Hierarchy
 - **Display** (800, clamp(2.75rem → 5.25rem), 0.95): the domain brand on home only.
-- **Headline** (800, clamp(1.75rem → 2.5rem), 1.1): track and page titles in the app shell.
-- **Title** (700, clamp(1.375rem → 2.125rem), 1.35, max 34ch, balanced): the drill prompt.
+- **Headline** (800, clamp(1.75rem → 2.5rem), 1.1): page titles in the app shell. Screens with an open question use a 1.25rem title on one line with the mode flags, so the question leads.
+- **Title** (700, clamp(1.25rem → 1.75rem), 1.35, max 40ch, balanced): the drill prompt.
 - **Body** (400, clamp(1rem → 1.0625rem), 1.6, max 62ch): descriptions and feedback.
 - **Label** (800, 0.8125rem, 0.08em tracking, uppercase for Latin): section heads such as DESCRIPTION, TRACKS, MANUALS.
 - **Literal** (Nanum Gothic Coding 400/700, 0.75–1.125rem): page names, marks, counts, code, options, typed answers, running footer.
@@ -195,13 +195,16 @@ Ordered list separated by hairlines: numbered square (inverted when current), ma
 A single ruled row of equal buttons, each showing the mode name and its flag (`-p`); the active one is reverse video.
 
 ### Answer options
-Monospaced rows with a `kbd` number key. Chosen: an ink fill sweeps left to right (180ms). Correct: the sweep is green with a check icon. Miss: red border, struck text, X icon.
+Rows with a `kbd` number key. Code, output, and names are monospaced; options written as sentences use the body face. Chosen: an ink fill sweeps left to right (180ms). Correct: the sweep is green with a check icon. Miss: red border, struck text, X icon.
 
 ### Answer field
 A `$` prompt line: raised-paper field, mono 1.125rem, focus outline on the whole line.
 
+### Feedback panel
+Sits right under the options in raised paper with a full 1px border: green for correct, miss color for a miss. The tag comes first, then the note about the chosen option, then one quieter line (the explanation or what to do next). It must be visible above the status bar without scrolling; when it is not, the page moves just far enough.
+
 ### Status bar
-The `less` status line: reverse video, tabular stats (XP, streak, accuracy, complete), a key hint on wide screens, and Home / Hint / Check-or-Next on the right. The primary action is the only filled color on the bar.
+The `less` status line: reverse video, tabular stats (XP, streak, accuracy, complete), a key hint on wide screens, and Home / Hint / Check-or-Next on the right. Under 640px only the actions remain, so the question keeps the height. The primary action is the only filled color on the bar.
 
 ### Practice rows
 On home, Review and Mock test are two hairline rows: name, one sentence of current state, and a reverse-video count only when reviews are due.

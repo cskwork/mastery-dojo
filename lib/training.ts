@@ -1,3 +1,4 @@
+import { containsMissing } from "@/data/blanks";
 import { firstThreeWords } from "@/data/curriculumFactory";
 import { labelFor } from "@/lib/question";
 import { activeDomain, type DrillMode, type LearningDomain, type LearningDrill, type TrackId } from "@/data/dojoDomain";
@@ -41,8 +42,12 @@ export const emptyProgress: ProgressSnapshot = {
 const DAY_MS = 24 * 60 * 60 * 1000;
 export const REVIEW_GAPS_IN_DAYS = [1, 3, 7, 14] as const;
 
+function tidySpaces(value: string): string {
+  return value.normalize("NFC").trim().replace(/\s+/g, " ");
+}
+
 export function normalizeAnswer(value: string): string {
-  return value.normalize("NFC").trim().toLowerCase().replace(/\s+/g, " ").replace(/^['"]|['"]$/g, "");
+  return tidySpaces(value).toLowerCase().replace(/^['"]|['"]$/g, "");
 }
 
 // Korean spacing and commas vary between correct writers, so they do not decide a typed answer.
@@ -59,14 +64,36 @@ export function evaluateAnswer(drill: LearningDrill, value: string): boolean {
   // Options are compared exactly: 42 and "42" are different options of one question.
   if (drill.mode !== "input") return value === drill.answer;
 
-  const normalized = normalizeAnswer(value);
-  if ([drill.answer, ...(drill.acceptedAnswers ?? [])].some((answer) => normalizeAnswer(answer) === normalized)) return true;
+  const accepted = [drill.answer, ...(drill.acceptedAnswers ?? [])];
+  const normalize = drill.exactCase ? tidySpaces : normalizeAnswer;
+  if (accepted.some((answer) => normalize(answer) === normalize(value))) return true;
 
   const label = labelFor(drill, drill.answer);
+  if (drill.missing) return normalizeKorean(value) === normalizeKorean(label) || containsMissing(value, drill.missing, label);
   if (label === drill.answer) return false;
   // Same rule as the English answers in data/curriculumFactory.ts: the first three words are enough.
   const typed = normalizeKorean(value);
   return typed !== "" && [label, firstThreeWords(label)].some((answer) => normalizeKorean(answer) === typed);
+}
+
+// True when a typed answer has the right letters but not the usual capitals. The learner is
+// told either way: it is a miss for program output, and only a note for other answers.
+export function onlyCaseDiffers(drill: LearningDrill, value: string): boolean {
+  if (drill.mode !== "input") return false;
+  const typed = tidySpaces(value);
+  const known = [drill.answer, ...(drill.acceptedAnswers ?? []), labelFor(drill, drill.answer)];
+  return !known.includes(typed) && known.some((answer) => answer.toLowerCase() === typed.toLowerCase());
+}
+
+// What to tell about a typed miss, when the program can know it.
+export type TypedMiss = "case" | "quotes" | "missing" | null;
+
+export function typedMiss(drill: LearningDrill, value: string): TypedMiss {
+  if (drill.mode !== "input" || isBlankAnswer(value)) return null;
+  if (onlyCaseDiffers(drill, value)) return "case";
+  const unquoted = value.trim().replace(/^(["'])(.*)\1$/, "$2");
+  if (unquoted !== value.trim() && evaluateAnswer(drill, unquoted)) return "quotes";
+  return drill.missing ? "missing" : null;
 }
 
 export function getTrackDrills(trackId: TrackId, mode?: DrillMode, domain: LearningDomain = activeDomain): LearningDrill[] {

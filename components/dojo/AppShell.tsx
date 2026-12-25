@@ -17,7 +17,8 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { getTrackMark, learningDomains, type LearningDomain, type TrackId } from "@/data/dojoDomain";
-import { useLanguage, useT } from "@/lib/i18n";
+import { LANGUAGE_NAMES, otherLanguage, useLanguage, useT } from "@/lib/i18n";
+import { subjectLabel } from "@/lib/localize";
 import type { View } from "@/lib/route";
 import { getTrackSummary, type ProgressSnapshot } from "@/lib/training";
 
@@ -46,9 +47,9 @@ export function HeaderControls({
 
   return (
     <div className="md-controls" role="group" aria-label={t("displayControls")}>
-      <button type="button" className="md-lang" aria-label={t("toggleLanguage")} onClick={toggleLang}>
+      <button type="button" className="md-lang" lang={otherLanguage(lang)} onClick={toggleLang}>
         <Languages size={16} aria-hidden="true" />
-        <span>{lang === "ko" ? "KO" : "EN"}</span>
+        <span>{LANGUAGE_NAMES[otherLanguage(lang)]}</span>
       </button>
       <button type="button" aria-label={t("toggleTheme")} onClick={onToggleTheme}>
         <ThemeIcon size={17} aria-hidden="true" />
@@ -122,6 +123,7 @@ export function ManualList({
   onSelect: (domainId: string) => void;
 }) {
   const t = useT();
+  const { lang } = useLanguage();
   return (
     <ul className={compact ? "md-manuals compact" : "md-manuals"} aria-label={t("learningDomains")}>
       {learningDomains.map((item) => {
@@ -132,7 +134,7 @@ export function ManualList({
             <button type="button" className={active ? "active" : undefined} aria-pressed={active} onClick={() => onSelect(item.id)}>
               <span className="md-mark">{mark}</span>
               <strong>{item.brand.displayName}</strong>
-              <small>{item.subject.name}</small>
+              <small>{subjectLabel(item, lang)}</small>
               {cleared?.[item.id] ? (
                 <span className="md-manual-count" aria-label={`${cleared[item.id]}/${item.drills.length} ${t("drillsDone")}`}>
                   {cleared[item.id]}/{item.drills.length}

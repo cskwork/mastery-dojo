@@ -6,8 +6,6 @@ export const springBootChrome: FactoryChromeKo = {
     title: "SpringBootDojo - Spring Boot 기초부터 전문가까지",
     description: "KanaDojo 스타일의 Spring Boot 드릴 — 프로젝트 설정부터 프로덕션 운영까지."
   },
-  welcomeTitle: "SpringBootDojo에 오신 것을 환영합니다!",
-  welcomeBody: "SpringBootDojo는 Spring Boot를 초급 기초부터 전문가 수준까지 집중 드릴로 익힐 수 있게 구성된 학습 플랫폼입니다.",
   subjectName: "Spring Boot",
   footerMeta: "오픈소스 학습 프로젝트 · 공식 문서 기반",
   cards: {

@@ -6,8 +6,6 @@ export const dsaChrome: FactoryChromeKo = {
     title: "DSADojo - 자료구조와 알고리즘 기초부터 전문가까지",
     description: "KanaDojo에서 영감을 받은 자료구조·알고리즘 드릴 — 복잡도 분석부터 고급 패턴까지."
   },
-  welcomeTitle: "DSADojo에 오신 것을 환영합니다!",
-  welcomeBody: "DSADojo는 자료구조와 알고리즘을 집중 드릴로 전환합니다. 기초부터 전문가 수준까지 단계별로 익힌다.",
   subjectName: "자료구조와 알고리즘",
   footerMeta: "오픈소스 학습 프로젝트 · 표준 레퍼런스 기반",
   cards: {

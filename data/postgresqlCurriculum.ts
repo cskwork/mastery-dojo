@@ -1,4 +1,5 @@
 import type { LearningDrill, LearningTrack } from "@/data/dojoTypes";
+import { withChoiceNotes } from "@/data/choiceNotes";
 import { buildCurriculumDrills, type CurriculumTopic } from "@/data/curriculumFactory";
 
 export const tracks: LearningTrack[] = [
@@ -1388,4 +1389,4 @@ export const curriculumTopics: CurriculumTopic[] = [
   }
 ];
 
-export const drills: LearningDrill[] = [...baseDrills, ...buildCurriculumDrills("postgres-full", curriculumTopics)];
+export const drills: LearningDrill[] = [...baseDrills.map(withChoiceNotes), ...buildCurriculumDrills("postgres-full", curriculumTopics)];

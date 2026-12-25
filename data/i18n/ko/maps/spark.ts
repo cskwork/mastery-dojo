@@ -6,8 +6,6 @@ export const sparkChrome: FactoryChromeKo = {
     title: "SparkDojo - Apache Spark 기초부터 전문가까지",
     description: "KanaDojo 스타일의 Apache Spark 드릴 — 데이터프레임부터 프로덕션 파이프라인까지."
   },
-  welcomeTitle: "SparkDojo에 오신 것을 환영합니다!",
-  welcomeBody: "SparkDojo는 Apache Spark를 집중 드릴로 익히는 학습 플랫폼입니다. 기초 개념부터 전문가 수준까지 단계별로 훈련합니다.",
   subjectName: "Apache Spark",
   footerMeta: "오픈소스 학습 프로젝트 · Apache Spark 공식 문서 기반",
   cards: {

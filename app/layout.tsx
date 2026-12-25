@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { defaultDomain } from "@/data/dojoDomain";
 import { withBasePath } from "@/lib/basePath";
-import { siteDescription as description, siteTitle as title } from "@/lib/site";
+import { siteDescription as description, siteTitle } from "@/lib/site";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -16,6 +16,8 @@ export const viewport: Viewport = {
     { media: "(prefers-color-scheme: light)", color: "#f2f3f0" }
   ]
 };
+
+const title = siteTitle("ko");
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://python-tutorial-pi.vercel.app"),
@@ -46,7 +48,7 @@ const FONT_STYLESHEET =
 // Constant, first-party script (no user input) that applies the stored theme and language
 // before first paint to avoid a flash of the wrong scheme.
 const PREPAINT_SCRIPT =
-  "try{var t=localStorage.getItem('dojo-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name=\"color-scheme\"]');if(m)m.content=t;}var l=localStorage.getItem('dojo-language');if(l==='ko'||l==='en')document.documentElement.lang=l;}catch(e){}";
+  "try{var t=localStorage.getItem('dojo-theme');if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name=\"color-scheme\"]');if(m)m.content=t;}var l=localStorage.getItem('dojo-language');document.documentElement.lang=l==='ko'||l==='en'?l:/^ko\\b/i.test(navigator.language)?'ko':'en';}catch(e){}";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

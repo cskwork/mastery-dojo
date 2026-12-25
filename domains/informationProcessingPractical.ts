@@ -6,10 +6,11 @@ export const informationProcessingPracticalDomain = createLearningDomain({
   title: "PracticalDojo - Learn Information Processing Practical from Beginner to Expertise",
   description: "KanaDojo-inspired drills for the Korean Information Processing Engineer practical exam.",
   primaryName: "PracticalDojo",
-  secondaryName: "실기",
+  secondaryName: "Korean exam: Information Processing",
   displayName: "InfoPractical",
   subjectName: "Information Processing Practical",
   subjectAdjective: "practical exam",
+  welcomeTitle: "Practice for the practical test of Engineer Information Processing, a Korean IT certificate.",
   storageKey: "information-processing-practical-dojo-progress-v1",
   tokenPool: ["SQL", "UML", "C", "Java", "Python", "Linux", "TCP", "HTTP", "Auth", "Test", "Build", "Deploy"],
   trackMarks: {

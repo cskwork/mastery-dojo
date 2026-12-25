@@ -94,6 +94,17 @@ export function useStorageBlocked(): boolean {
   );
 }
 
+const neverChanges = () => () => {};
+
+// Empty until the page runs in a browser, so the static page and the first render agree.
+export function useBrowserLanguage(): string {
+  return useSyncExternalStore(
+    neverChanges,
+    () => window.navigator.language,
+    () => ""
+  );
+}
+
 function subscribeHash(listener: () => void): () => void {
   window.addEventListener("hashchange", listener);
   return () => window.removeEventListener("hashchange", listener);

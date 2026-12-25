@@ -6,8 +6,6 @@ export const javaChrome: FactoryChromeKo = {
     title: "JavaDojo - 초급부터 전문가까지 자바 학습",
     description: "KanaDojo 스타일의 자바 드릴 — JDK 기초부터 런타임 전문가까지."
   },
-  welcomeTitle: "JavaDojo에 오신 것을 환영합니다!",
-  welcomeBody: "JavaDojo는 자바를 집중 드릴로 익히는 플랫폼입니다. 기초 문법부터 전문가 수준까지 단계별로 학습할 수 있습니다.",
   subjectName: "자바",
   footerMeta: "오픈소스 학습 프로젝트 · 공식 문서 기반",
   cards: {
