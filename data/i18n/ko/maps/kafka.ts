@@ -6,8 +6,6 @@ export const kafkaChrome: FactoryChromeKo = {
     title: "KafkaDojo - Apache Kafka 기초부터 전문가까지",
     description: "KanaDojo 스타일의 Apache Kafka 드릴 — 토픽 기초부터 프로덕션 스트림 플랫폼까지."
   },
-  welcomeTitle: "KafkaDojo에 오신 것을 환영합니다!",
-  welcomeBody: "KafkaDojo는 Apache Kafka를 단계별 드릴로 익히는 학습 플랫폼입니다. 초급 기초부터 전문가 수준까지 집중적으로 다룹니다.",
   subjectName: "Apache Kafka",
   footerMeta: "오픈소스 학습 프로젝트 · Apache Kafka 공식 문서 기반",
   cards: {

@@ -1,7 +1,7 @@
 "use client";
 
 import { Check, X } from "lucide-react";
-import type { FormEvent, ReactNode, RefObject } from "react";
+import { useEffect, useRef, type FormEvent, type ReactNode, type RefObject } from "react";
 import { renderInline } from "@/components/dojo/shared";
 import { useLanguage, useT } from "@/lib/i18n";
 import { answerShape, type Question } from "@/lib/question";
@@ -10,11 +10,18 @@ export type Feedback = {
   tone: "idle" | "correct" | "miss" | "empty" | "hint";
   label: string;
   text: string;
+  // A second sentence: the explanation after a note, or what to do next.
+  more?: string;
 };
 
 export type OptionState = "" | "chosen" | "correct" | "miss";
 
 export const noFeedback: Feedback = { tone: "idle", label: "", text: "" };
+
+// Options in words are set in the reading face; code, output, and names stay monospaced.
+function isSentence(label: string): boolean {
+  return /[가-힣]/.test(label) || (/^[A-Z][a-z']* .* /.test(label) && !/[=;{}]/.test(label));
+}
 
 // One question as the learner sees it. Drills, reviews, and tests share it; what an answer
 // means is decided by the screen that renders it.
@@ -54,6 +61,16 @@ export function QuestionBlock({
   const { lang } = useLanguage();
   const { drill, answerLabel } = question;
   const translated = answerLabel !== drill.answer;
+
+  const feedbackRef = useRef<HTMLDivElement | null>(null);
+
+  // A new question starts at the top, and what an answer meant is never left below the bar.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [question]);
+  useEffect(() => {
+    if (feedback.text) feedbackRef.current?.scrollIntoView({ block: "nearest" });
+  }, [feedback.label, feedback.text]);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -105,9 +122,9 @@ export function QuestionBlock({
               />
             </div>
             <p id="md-answer-shape" className="md-shape">
-              {showAnswer ? t("rightAnswer") : t("answerShape")}
-              <code>{showAnswer ? answerLabel : answerShape(answerLabel, showInitials)}</code>
-              {translated && !showAnswer ? <span>{t("eitherLanguage")}</span> : null}
+              {t(showAnswer ? "rightAnswer" : question.phrase ? "missingWord" : "answerShape")}
+              <code>{showAnswer ? answerLabel : (question.phrase ?? answerShape(answerLabel, showInitials))}</code>
+              {translated && !showAnswer && !question.phrase ? <span>{t("eitherLanguage")}</span> : null}
               {translated && showAnswer ? <code lang="en">{drill.answer}</code> : null}
             </p>
           </form>
@@ -126,7 +143,7 @@ export function QuestionBlock({
                     onClick={() => onChoose(value)}
                   >
                     <kbd>{index + 1}</kbd>
-                    <span>{label}</span>
+                    <span className={isSentence(label) ? "prose" : undefined}>{renderInline(label)}</span>
                     {state === "correct" ? <Check size={18} role="img" aria-label={t("feedbackCorrect")} /> : null}
                     {state === "miss" ? <X size={18} role="img" aria-label={t("feedbackMiss")} /> : null}
                   </button>
@@ -135,10 +152,11 @@ export function QuestionBlock({
             })}
           </ol>
         )}
-        <p className={`md-feedback ${feedback.tone}`} aria-live="polite">
+        <div ref={feedbackRef} className={`md-feedback ${feedback.tone}`} aria-live="polite">
           {feedback.label ? <b>{feedback.label}</b> : null}
-          {feedback.text ? <span>{renderInline(feedback.text)}</span> : null}
-        </p>
+          {feedback.text ? <p>{renderInline(feedback.text)}</p> : null}
+          {feedback.more ? <p className="more">{renderInline(feedback.more)}</p> : null}
+        </div>
         {children}
       </div>
     </article>

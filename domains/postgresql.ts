@@ -10,7 +10,7 @@ export const postgresqlDomain = {
   },
   brand: {
     primaryName: "PostgresDojo",
-    secondaryName: "SQL",
+    secondaryName: "PostgreSQL",
     displayName: "PostgresDojo"
   },
   subject: {
@@ -45,9 +45,9 @@ export const postgresqlDomain = {
   home: {
     ariaLabel: "PostgresDojo home",
     floatingActionLabel: "Start PostgreSQL training",
-    welcomeTitle: "Welcome to PostgresDojo!",
+    welcomeTitle: "Learn PostgreSQL in short questions.",
     welcomeBody:
-      "PostgresDojo turns PostgreSQL into focused drills for SQL fluency, schema judgment, and production readiness.",
+      "Pick an answer and see at once why it is right or wrong. Questions you miss collect in Review and come back later.",
     cards: [
       { id: "pg-foundations", mark: "sql", label: "Basics", summary: "tables, rows, filters" },
       { id: "pg-querying", mark: "join", label: "Queries", summary: "joins, groups, limits" },
@@ -63,7 +63,7 @@ export const postgresqlDomain = {
       home: "Home",
       hint: "Hint",
       check: "Check answer",
-      next: "Next drill"
+      next: "Next question"
     }
   },
   footer: {

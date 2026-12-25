@@ -20,7 +20,7 @@ export function defineTopics(trackId: TrackId, seeds: readonly TopicSeed[]): Cur
     concept,
     answer,
     hint,
-    explanation: `${answer} is the key move for ${concept}. ${hint}`,
+    explanation: `${concept}: ${answer}. ${hint}`,
     code
   }));
 }

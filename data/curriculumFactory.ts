@@ -1,3 +1,6 @@
+import { missingWord } from "@/data/blanks";
+import { checkedAnswer, writtenQuestion } from "@/data/questions";
+import { en } from "@/data/questions/types";
 import type { LearningDrill, TrackId } from "@/data/dojoTypes";
 
 export type CurriculumTopic = {
@@ -18,8 +21,12 @@ export function firstThreeWords(answer: string): string {
 }
 
 function compactAcceptedAnswer(answer: string): string[] {
-  const normalized = answer.toLowerCase();
-  return Array.from(new Set([normalized, firstThreeWords(normalized)]));
+  return Array.from(new Set([answer, firstThreeWords(answer)]));
+}
+
+// Code such as pathlib.Path or @RestController only works in its exact case.
+function isIdentifier(answer: string): boolean {
+  return !/\s/.test(answer) && /[@(._]|[a-z][A-Z]/.test(answer);
 }
 
 // The answer plus the three neighbours that follow it in the same track. The order here is
@@ -29,70 +36,73 @@ function choicesFor(answer: string, trackPool: string[], start: number): string[
   return [answer, ...Array.from(new Set(rotated)).filter((item) => item !== answer).slice(0, 3)];
 }
 
+// Options and their reasons, keyed by the canonical English option. The first option is the answer.
+export function notesByChoice(choices: readonly string[], notes: readonly string[]): Record<string, string> {
+  return Object.fromEntries(notes.map((note, index) => [choices[index + 1], note]));
+}
+
+export const ANSWER_IS_RIGHT = "The answer is right";
+
 export function buildCurriculumDrills(prefix: string, topics: CurriculumTopic[]): LearningDrill[] {
-  return topics.flatMap((topic) => {
+  return topics.flatMap((topic, index) => {
     const trackTopics = topics.filter((item) => item.trackId === topic.trackId);
     const position = trackTopics.indexOf(topic);
-    const answerPool = trackTopics.map((item) => item.answer);
-    const conceptPool = trackTopics.map((item) => item.concept);
+    const written = writtenQuestion(prefix, topic, en);
+    const checked = checkedAnswer(written, index, ANSWER_IS_RIGHT);
+    const missing = missingWord(topic.answer, topic.concept);
+    const base = { trackId: topic.trackId, level: topic.level, concept: topic.concept };
 
     return [
       {
+        ...base,
         id: `${prefix}-${topic.id}-pick`,
-        trackId: topic.trackId,
         mode: "pick",
-        level: topic.level,
-        concept: topic.concept,
-        prompt: `Choose the best answer for ${topic.concept}.`,
-        answer: topic.answer,
-        acceptedAnswers: compactAcceptedAnswer(topic.answer),
-        choices: choicesFor(topic.answer, answerPool, position + 1),
-        code: topic.code,
-        hint: topic.hint,
-        explanation: topic.explanation
+        prompt: written.prompt,
+        answer: written.answer,
+        choices: written.choices,
+        code: written.code,
+        hint: written.hint ?? topic.hint,
+        explanation: written.explanation,
+        choiceNotes: notesByChoice(written.choices, written.notes)
       },
       {
+        ...base,
         id: `${prefix}-${topic.id}-reverse`,
-        trackId: topic.trackId,
         mode: "reverse",
-        level: topic.level,
-        concept: topic.concept,
         prompt: `Which concept does this describe? ${topic.hint}`,
         answer: topic.concept,
-        acceptedAnswers: compactAcceptedAnswer(topic.concept),
-        choices: choicesFor(topic.concept, conceptPool, position + 1),
-        hint: `Its key answer: ${topic.answer}.`,
-        explanation: `${topic.concept}: ${topic.explanation}`
+        choices: choicesFor(topic.concept, trackTopics.map((item) => item.concept), position + 1),
+        hint: `Its key idea: ${topic.answer}.`,
+        explanation: topic.explanation.startsWith(topic.concept) ? topic.explanation : `${topic.concept}: ${topic.explanation}`,
+        choiceNotes: Object.fromEntries(trackTopics.map((item) => [item.concept, `“${item.concept}” means: ${item.answer}. ${item.hint}`]))
       },
       {
+        ...base,
         id: `${prefix}-${topic.id}-input`,
-        trackId: topic.trackId,
         mode: "input",
-        level: topic.level,
-        concept: topic.concept,
-        prompt: `Type the key answer for ${topic.concept}.`,
+        prompt: missing ? `Which word is missing from the key idea of ${topic.concept}?` : `Type the key idea of ${topic.concept}.`,
         answer: topic.answer,
-        acceptedAnswers: compactAcceptedAnswer(topic.answer),
-        choices: choicesFor(topic.answer, answerPool, position + 2),
+        missing,
+        acceptedAnswers: missing ? undefined : compactAcceptedAnswer(topic.answer),
+        exactCase: isIdentifier(topic.answer) || undefined,
+        choices: choicesFor(topic.answer, trackTopics.map((item) => item.answer), position + 2),
         code: topic.code,
-        scenario: topic.code ? undefined : topic.hint,
+        scenario: topic.hint,
         hint: topic.hint,
         explanation: topic.explanation
       },
       {
+        ...base,
         id: `${prefix}-${topic.id}-debug`,
-        trackId: topic.trackId,
         mode: "debug",
-        level: topic.level,
-        concept: topic.concept,
-        prompt: `What is the safest move in this ${topic.concept} scenario?`,
-        answer: topic.answer,
-        acceptedAnswers: compactAcceptedAnswer(topic.answer),
-        choices: choicesFor(topic.answer, answerPool, position + 3),
-        code: topic.code,
-        scenario: topic.code ? undefined : topic.hint,
-        hint: "Name the practice or tool that addresses the situation.",
-        explanation: topic.explanation
+        prompt: "Is this answer right? If not, choose the right one.",
+        answer: checked.choices[0],
+        choices: checked.choices,
+        code: written.code,
+        scenario: `Question: ${written.prompt}\nA colleague's answer: ${checked.given}`,
+        hint: written.hint ?? topic.hint,
+        explanation: written.explanation,
+        choiceNotes: notesByChoice(checked.choices, checked.notes)
       }
     ];
   });

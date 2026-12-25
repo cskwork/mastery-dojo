@@ -2,7 +2,7 @@
 
 MasteryDojo is a KanaDojo-style learning app family for Python, PostgreSQL, Redis Streams, Spring Boot, Java, SQLD, Information Processing Practical, Linux, Apache Kafka, Apache Spark, Apache Flink, and Data Structures and Algorithms. It keeps the same dojo shell, short drills, typing practice, progress tracking, and click-sound feedback while swapping the learning material by domain.
 
-The UI ships in Korean and English (Korean is the default); toggle the language from the header or settings. English data stays canonical and Korean is merged in as an overlay at render time (`lib/localize.ts`, `data/i18n/`).
+The UI ships in Korean and English. The first visit follows the browser language (Korean for Korean browsers, English for all others); the header button and the settings switch it, and the choice is kept. English data stays canonical and Korean is merged in as an overlay at render time (`lib/localize.ts`, `data/i18n/`).
 
 ## Live demo
 
@@ -13,7 +13,8 @@ Both are built from the same static export (`output: "export"`). `NEXT_PUBLIC_BA
 
 ## Practising
 
-- **Drills**: pick a subject and a track, then work through Pick, Reverse, Input, and Debug. Options are shuffled for every showing, and hints never name the answer. After a hint or a miss, "Show answer" reveals it and moves you on.
+- **Drills**: pick a subject and a track, then work through Pick, Reverse, Input, and Debug. Options are shuffled for every showing, and hints never name the answer. A miss explains why that option is wrong and lets you choose again or move on; "Show answer" reveals the answer. A reload returns to the question that was open.
+- **Typed answers**: program output and identifiers such as `Ready` or `pathlib.Path` must match in case. Other answers are accepted in any case, and the usual form is shown.
 - **Review**: every missed drill returns until you answer it on the first try, after 1, 3, 7, and 14 days.
 - **Mock test**: 10, 20, or 40 questions from one track or all of them, graded at the end with a per-track result.
 - **Saved progress** stays in the browser (`localStorage`). Settings can export every subject to a JSON file and merge such a file back in.
@@ -49,6 +50,8 @@ PostgreSQL follows the same full-content rule with 296 drills: SQL Foundations, 
 Redis Streams follows the same full-content rule with 296 drills: Stream Basics, Producer Flow, Consumer Groups, and Reliability Lab move from XADD and IDs through trimming, event contracts, outbox patterns, consumer groups, pending entries, recovery, dead-letter streams, monitoring, Redis Cluster concerns, replay, capacity planning, and at-least-once processing.
 
 Each newly added domain has 288 drills: four tracks, eighteen official-source-backed concepts per track, and four drill modes per concept. The Spring Boot, Java, SQLD, Information Processing Practical, Linux, Kafka, Spark, Flink, and DSA banks start at beginner recognition and move into production or exam expertise.
+
+Every one of the 829 topics has a hand-written question in `data/questions/` (first tracks) or `data/questions/later/`, with an explanation and a reason for every wrong option in both languages. Pick asks it. Debug shows somebody's answer to it, right in one case out of four, and asks what the answer should be. Input shows the key idea with one word missing. Reverse describes a concept and asks for its name. Reasons for the older hand-written drills are in `data/choiceNotes.ts`.
 
 The full-curriculum floor is enforced in tests: every registered domain must keep at least 280 drills, every track must keep at least 70 drills, and every required concept must exist in Pick, Reverse, Input, and Debug modes. See `docs/curriculum-audit.md` for the completion criteria and source references.
 

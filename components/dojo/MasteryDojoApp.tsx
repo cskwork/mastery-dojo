@@ -12,13 +12,14 @@ import { useDojoAudio } from "@/components/dojo/useDojoAudio";
 import { useDomainProgress } from "@/components/dojo/useDomainProgress";
 import { defaultDomain, getDomainById, learningDomains, type LearningDrill, type TrackId } from "@/data/dojoDomain";
 import { fillText, t as translate, type UiStringKey } from "@/data/i18n/uiStrings";
-import { useLocationHash, useStorageBlocked, useStored, useStoredTexts, writeItem } from "@/lib/browserStore";
+import { useBrowserLanguage, useLocationHash, useStorageBlocked, useStored, useStoredTexts, writeItem } from "@/lib/browserStore";
 import {
   DEFAULT_LANGUAGE,
   LANGUAGE_STORAGE_KEY,
   LanguageContext,
   formatDue,
   isLanguage,
+  languageForBrowser,
   otherLanguage,
   type Language
 } from "@/lib/i18n";
@@ -44,7 +45,7 @@ const THEME_STORAGE_KEY = "dojo-theme";
 const WIDE_SCREEN = "(min-width: 1024px)";
 
 const parseTheme = (raw: string | null): ThemeMode => (raw === "light" ? "light" : "dark");
-const parseLanguage = (raw: string | null): Language => (isLanguage(raw) ? raw : DEFAULT_LANGUAGE);
+const parseLanguage = (raw: string | null): Language | null => (isLanguage(raw) ? raw : null);
 const parseLastSession = (raw: string | null) => parseSession(raw, learningDomains);
 const progressKeys = learningDomains.map((domain) => domain.storageKey);
 
@@ -58,7 +59,9 @@ export function MasteryDojoApp() {
   const { view } = route;
 
   const theme = useStored(THEME_STORAGE_KEY, parseTheme);
-  const lang = useStored(LANGUAGE_STORAGE_KEY, parseLanguage);
+  const chosenLanguage = useStored(LANGUAGE_STORAGE_KEY, parseLanguage);
+  const browserLanguage = useBrowserLanguage();
+  const lang = chosenLanguage ?? (browserLanguage ? languageForBrowser(browserLanguage) : DEFAULT_LANGUAGE);
   const storageBlocked = useStorageBlocked();
   const domain = useMemo(() => localizeDomain(getDomainById(domainId), lang), [domainId, lang]);
   const { progress, damaged, record, reset } = useDomainProgress(domain);
@@ -260,7 +263,7 @@ export function MasteryDojoApp() {
 
   return (
     <LanguageContext.Provider value={language}>
-      <title>{route.domainId ? domain.metadata.title : siteTitle}</title>
+      <title>{route.domainId ? domain.metadata.title : siteTitle(lang)}</title>
       {screen}
       <SettingsDialog
         domain={domain}

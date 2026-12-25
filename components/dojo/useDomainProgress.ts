@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import type { LearningDomain, LearningDrill } from "@/data/dojoTypes";
 import { readItem, useStoredText, writeItem } from "@/lib/browserStore";
 import { isDamagedProgress, parseProgress } from "@/lib/progress";
+import { placeStorageKey } from "@/lib/place";
 import { practiceStorageKey } from "@/lib/practice";
 import { recordAttempt, type ProgressSnapshot } from "@/lib/training";
 
@@ -28,6 +29,7 @@ export function useDomainProgress(domain: LearningDomain) {
       writeItem(domain.storageKey, null);
       writeItem(practiceStorageKey(domain.id, "review"), null);
       writeItem(practiceStorageKey(domain.id, "test"), null);
+      writeItem(placeStorageKey(domain.id), null);
     }
   };
 }

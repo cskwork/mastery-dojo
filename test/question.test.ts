@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
+import { ANSWER_IS_RIGHT } from "@/data/curriculumFactory";
 import { learningDomains } from "@/data/dojoDomain";
 import type { Language } from "@/lib/i18n";
 import { localizeDomain } from "@/lib/localize";
 import { BLANK, answerShape, conceal, pairParts, presentDrill } from "@/lib/question";
-import { evaluateAnswer } from "@/lib/training";
+import { evaluateAnswer, typedMiss } from "@/lib/training";
 
 const languages: Language[] = ["ko", "en"];
 
@@ -61,6 +62,30 @@ describe("question fairness", () => {
       .filter((drill) => drill.trackId === lastTrack.id && drill.mode === "pick")
       .map((drill) => drill.choices.filter((choice) => choice !== drill.answer).join("|"));
     expect(new Set(wrong).size).toBe(wrong.length);
+  });
+
+  // A hint may not carry the command, setting, or flag of a wrong option: "python -m" pointed to
+  // "python -m app.py", and "statement_timeout, lock_timeout" to two wrong settings.
+  it("never points to a wrong option with the hint of a Pick or Debug drill", () => {
+    const codeWords = (text: string) =>
+      (text.match(/--?[A-Za-z][\w.-]*|[A-Za-z]\w*(?:[._][A-Za-z]\w*)+/g) ?? []).map((word) => word.toLowerCase());
+    for (const lang of languages) {
+      const misleading = learningDomains
+        .flatMap((source) => localizeDomain(source, lang).drills)
+        .filter((drill) => /-(\d+|full-.+)-(pick|debug)$/.test(drill.id))
+        .flatMap((drill) => {
+          const { hint, options, answerLabel } = presentDrill(drill, "hint");
+          const inHint = new Set(codeWords(hint));
+          const inAnswer = new Set(codeWords(answerLabel));
+          const wrong = options.filter(({ value }) => value !== drill.answer).map(({ label }) => label);
+          // The answer that a Debug drill shows is wrong too, unless "it is right" is the right option.
+          if (drill.mode === "debug" && drill.answer !== ANSWER_IS_RIGHT) wrong.push(drill.scenario!.split("\n").at(-1)!);
+          return wrong
+            .filter((label) => codeWords(label).some((word) => inHint.has(word) && !inAnswer.has(word)))
+            .map((label) => `${drill.id}: ${hint} -> ${label}`);
+        });
+      expect(misleading, lang).toEqual([]);
+    }
   });
 
   it("never names the answer of a reverse drill before it is answered", () => {
@@ -122,7 +147,7 @@ describe("grading", () => {
     expect(evaluateAnswer(drill, "42")).toBe(false);
   });
 
-  it("accepts a typed answer in Korean or English, but not its first word alone", () => {
+  it("accepts a typed answer in Korean or English, but not the words it shows", () => {
     const kafka = localizeDomain(learningDomains.find((domain) => domain.id === "kafka")!, "ko");
     const drill = kafka.drills.find((item) => item.mode === "input" && item.answer === "Kafka server process")!;
     expect(evaluateAnswer(drill, "Kafka 서버 프로세스")).toBe(true);
@@ -132,18 +157,56 @@ describe("grading", () => {
     expect(evaluateAnswer(drill, ", .")).toBe(false);
   });
 
-  it("accepts the first three words of every longer answer in both languages, but not two", () => {
+  // The words on screen are never enough, and the words around the gap never decide.
+  it("asks every phrase for one word that is not on screen, in both languages", () => {
     for (const lang of languages) {
       for (const source of learningDomains) {
         for (const drill of localizeDomain(source, lang).drills) {
-          if (drill.mode !== "input" || !/-(\d+-input)$|-full-/.test(drill.id)) continue;
-          const label = presentDrill(drill, "typed").answerLabel;
-          const words = label.split(" ");
-          if (words.length <= 3) continue;
-          expect(evaluateAnswer(drill, words.slice(0, 3).join(" ")), `${lang} ${drill.id}: ${label}`).toBe(true);
-          expect(evaluateAnswer(drill, words.slice(0, 2).join(" ")), `${lang} ${drill.id}: ${label}`).toBe(false);
+          if (!drill.missing) continue;
+          const { answerLabel, phrase, scenario, hint } = presentDrill(drill, "gap");
+          const name = `${lang} ${drill.id}: ${phrase}`;
+          const visible = phrase!.split(" ").filter((word) => !word.includes("__"));
+          expect(phrase, name).toContain(`${drill.missing[0]}_`);
+          expect(evaluateAnswer(drill, drill.missing), name).toBe(true);
+          expect(evaluateAnswer(drill, answerLabel), name).toBe(true);
+          expect(evaluateAnswer(drill, drill.answer), name).toBe(true);
+          expect(evaluateAnswer(drill, visible.join(" ")), name).toBe(false);
+          for (const word of visible) expect(evaluateAnswer(drill, word), `${name} <- ${word}`).toBe(false);
+          expect(namesTerm(`${scenario} ${hint}`, drill.missing), `${name}: ${scenario}`).toBe(false);
         }
       }
     }
+  });
+
+  it("leaves no typed question that needs the exact words of a phrase without showing it", () => {
+    for (const lang of languages) {
+      const open = learningDomains
+        .flatMap((source) => localizeDomain(source, lang).drills)
+        .filter((drill) => drill.mode === "input" && /-(\d+-input)$|-full-/.test(drill.id) && !drill.missing)
+        .map((drill) => presentDrill(drill, "open").answerLabel)
+        // A phrase of code, symbols, or one-syllable words has nothing to leave out.
+        .filter((label) => label.includes(" ") && label.split(" ").some((word) => /^[a-z]{3,}$|^[가-힣]{3,}$/.test(word)));
+      expect(open).toEqual([]);
+    }
+  });
+
+  it("accepts the missing word alone or in the learner's own phrase", () => {
+    const linux = learningDomains.find((domain) => domain.id === "linux")!;
+    const find = (lang: Language) => localizeDomain(linux, lang).drills.find((item) => item.mode === "input" && item.answer === "inspect network addresses")!;
+    const drill = find("en");
+    expect(presentDrill(drill, "a").phrase).toBe("inspect network a________");
+    for (const typed of ["addresses", "Address", "show network addresses", "network addresses", "inspect network addresses"]) {
+      expect(evaluateAnswer(drill, typed), typed).toBe(true);
+    }
+    for (const typed of ["show", "inspect network", "inspect network routes", "one two three four addresses", "add", ", ."]) {
+      expect(evaluateAnswer(drill, typed), typed).toBe(false);
+      expect(typedMiss(drill, typed), typed).toBe("missing");
+    }
+    const korean = find("ko");
+    expect(presentDrill(korean, "a").phrase).toBe("네___ 주소 확인");
+    for (const typed of ["네트워크", "네트워크의 주소", "네트워크 주소 보기", "네트워크주소확인", "inspect network addresses"]) {
+      expect(evaluateAnswer(korean, typed), typed).toBe(true);
+    }
+    expect(evaluateAnswer(korean, "주소 확인")).toBe(false);
   });
 });

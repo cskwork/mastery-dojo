@@ -1,5 +1,8 @@
-import type { CurriculumTopic } from "@/data/curriculumFactory";
+import { missingWord } from "@/data/blanks";
+import { notesByChoice, ANSWER_IS_RIGHT, type CurriculumTopic } from "@/data/curriculumFactory";
 import type { DomainTextKo, DrillTextKo } from "@/data/i18n/types";
+import { checkedAnswer, writtenQuestion } from "@/data/questions";
+import { en, ko } from "@/data/questions/types";
 
 // Korean prose for one curriculum topic: [conceptKo, answerKo, hintKo?].
 // answer/code values stay language-neutral; conceptKo/answerKo are their display labels.
@@ -9,8 +12,6 @@ export type TopicKo = readonly [conceptKo: string, answerKo: string, hintKo?: st
 
 // Chrome (non-drill) Korean copy for a factory-generated domain.
 export type FactoryChromeKo = Omit<DomainTextKo, "drills">;
-
-const DEBUG_HINT_KO = "상황을 해결하는 방법이나 도구를 명시하시오.";
 
 type TopicLabels = { answers: Record<string, string>; concepts: Record<string, string> };
 
@@ -27,52 +28,74 @@ function labelsForTopics(topics: readonly CurriculumTopic[], topicsKo: Record<st
   return labels;
 }
 
+const labelsByChoice = (canonical: readonly string[], shown: readonly string[]) =>
+  Object.fromEntries(canonical.map((value, index) => [value, shown[index]]));
+
 // buildCurriculumDrills emits 4 drills per topic with ids `${prefix}-${topic.id}-${mode}`.
-// This mirrors that id scheme exactly so every generated drill has a matching overlay
-// entry. Every emitted string is Korean: the explanation is composed from the same
-// three Korean tokens (conceptKo/answerKo/hintKo) that the English curriculum derives
-// its explanation from (`${answer} is the key move for ${concept}. ${hint}`), and the
-// reverse drill mirrors the canonical English shape (hint as the clue) in Korean.
-function drillsForTopic(prefix: string, topic: CurriculumTopic, ko: TopicKo | undefined, labels: TopicLabels): Record<string, DrillTextKo> {
-  const conceptKo = ko?.[0] ?? topic.concept;
-  const answerKo = ko?.[1] ?? topic.answer;
-  const hintKo = ko?.[2] ?? topic.hint;
+// This mirrors that id scheme and the English wording, so every generated drill has a
+// matching Korean entry.
+function drillsForTopic(
+  prefix: string,
+  topic: CurriculumTopic,
+  topics: readonly CurriculumTopic[],
+  topicsKo: Record<string, TopicKo>,
+  labels: TopicLabels
+): Record<string, DrillTextKo> {
+  const textOf = (item: CurriculumTopic): TopicKo => topicsKo[item.concept] ?? [item.concept, item.answer];
+  const [concept, answer, hintKo] = textOf(topic);
+  const hint = hintKo ?? topic.hint;
   const base = `${prefix}-${topic.id}`;
-  // Mirrors the English `${answer} is the key move for ${concept}. ${hint}`.
-  // The em-dash note form stays natural whether answerKo is a noun or a verb phrase
-  // (avoids an awkward `…입니다` copula on verb-phrase answers).
-  const coreExplanation = `${conceptKo}의 핵심 — ${answerKo}. ${hintKo}`;
+  const index = topics.indexOf(topic);
+  const missing = missingWord(answer, concept);
+
+  const written = writtenQuestion(prefix, topic, ko);
+  const canonical = writtenQuestion(prefix, topic, en);
+  const checked = checkedAnswer(written, index, "이 답이 맞다");
+  const canonicalChecked = checkedAnswer(canonical, index, ANSWER_IS_RIGHT);
 
   return {
     [`${base}-pick`]: {
-      concept: conceptKo,
-      prompt: `${conceptKo}에 대한 최선의 답을 고르시오.`,
-      hint: hintKo,
-      explanation: coreExplanation,
-      labels: labels.answers
+      concept,
+      prompt: written.prompt,
+      code: written.code,
+      hint: written.hint ?? hint,
+      explanation: written.explanation,
+      labels: labelsByChoice(canonical.choices, written.choices),
+      choiceNotes: notesByChoice(canonical.choices, written.notes)
     },
     [`${base}-reverse`]: {
-      concept: conceptKo,
-      prompt: `다음 설명이 가리키는 개념은? ${hintKo}`,
-      hint: `핵심 답: ${answerKo}`,
-      explanation: coreExplanation,
-      labels: labels.concepts
+      concept,
+      prompt: `다음 설명이 가리키는 개념은 무엇입니까? ${hint}`,
+      hint: `핵심: ${answer}.`,
+      explanation: `${concept}: ${answer}. ${hint}`,
+      labels: labels.concepts,
+      choiceNotes: Object.fromEntries(
+        topics
+          .filter((item) => item.trackId === topic.trackId)
+          .map((item) => {
+            const [name, idea, about] = textOf(item);
+            return [item.concept, `‘${name}’의 핵심은 ‘${idea}’입니다. ${about ?? item.hint}`];
+          })
+      )
     },
     [`${base}-input`]: {
-      concept: conceptKo,
-      prompt: `${conceptKo}의 핵심 답을 입력하시오.`,
-      hint: hintKo,
-      explanation: coreExplanation,
-      scenario: topic.code ? undefined : hintKo,
+      concept,
+      prompt: missing ? `${concept}의 핵심에서 빠진 낱말은 무엇입니까?` : `${concept}의 핵심을 입력하십시오.`,
+      hint,
+      explanation: `${concept}: ${answer}. ${hint}`,
+      scenario: hint,
+      missing,
       labels: labels.answers
     },
     [`${base}-debug`]: {
-      concept: conceptKo,
-      prompt: `이 ${conceptKo} 시나리오에서 가장 안전한 조치는?`,
-      hint: DEBUG_HINT_KO,
-      explanation: coreExplanation,
-      scenario: topic.code ? undefined : hintKo,
-      labels: labels.answers
+      concept,
+      prompt: "이 답이 맞습니까? 틀렸다면 맞는 답을 고르십시오.",
+      hint: written.hint ?? hint,
+      explanation: written.explanation,
+      code: written.code,
+      scenario: `질문: ${written.prompt}\n동료의 답: ${checked.given}`,
+      labels: labelsByChoice(canonicalChecked.choices, checked.choices),
+      choiceNotes: notesByChoice(canonicalChecked.choices, checked.notes)
     }
   };
 }
@@ -93,7 +116,7 @@ export function buildFactoryOverlay(input: {
   const labels = labelsForTopics(input.topics, input.topicsKo);
 
   for (const topic of input.topics) {
-    Object.assign(drills, drillsForTopic(input.prefix, topic, input.topicsKo[topic.concept], labels));
+    Object.assign(drills, drillsForTopic(input.prefix, topic, input.topics, input.topicsKo, labels));
   }
 
   return { ...input.chrome, drills };

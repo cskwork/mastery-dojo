@@ -5,8 +5,6 @@ export const linuxChrome: FactoryChromeKo = {
     title: "LinuxDojo - 리눅스 기초부터 전문가까지",
     description: "KanaDojo 스타일의 리눅스 드릴 — 셸 기초부터 프로덕션 운영까지."
   },
-  welcomeTitle: "리눅스 숙달의 길",
-  welcomeBody: "실무 개발자와 시스템 관리자를 위한 리눅스 드릴. 셸 기초부터 커널 트레이싱까지 단계별로 익힌다.",
   subjectName: "리눅스",
   footerMeta: "오픈소스 학습 프로젝트 · man 페이지 및 커널 문서 기반",
   cards: {

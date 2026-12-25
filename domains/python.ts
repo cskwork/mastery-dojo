@@ -10,7 +10,7 @@ export const pythonDomain = {
   },
   brand: {
     primaryName: "PythonDojo",
-    secondaryName: "파이썬",
+    secondaryName: "Python",
     displayName: "PythonDojo"
   },
   subject: {
@@ -49,9 +49,9 @@ export const pythonDomain = {
   home: {
     ariaLabel: "PythonDojo home",
     floatingActionLabel: "Open command menu",
-    welcomeTitle: "Welcome to PythonDojo!",
+    welcomeTitle: "Learn Python in short questions.",
     welcomeBody:
-      "PythonDojo is a Python drill trainer inspired by KanaDojo and Monkeytype. Answer short questions, and the ones you miss come back later.",
+      "Pick an answer and see at once why it is right or wrong. Questions you miss collect in Review and come back later. Inspired by KanaDojo and Monkeytype.",
     cards: [
       { id: "foundations", mark: "py", label: "Basics", summary: "syntax, values, branches" },
       { id: "data", mark: "{ }", label: "Data", summary: "lists, dicts, files" },
@@ -67,7 +67,7 @@ export const pythonDomain = {
       home: "Home",
       hint: "Hint",
       check: "Check answer",
-      next: "Next drill"
+      next: "Next question"
     }
   },
   footer: {

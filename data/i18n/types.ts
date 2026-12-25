@@ -1,6 +1,6 @@
 // Korean overlay shapes. The English data in domains/*.ts and data/*Curriculum.ts
 // stays canonical; these provide the Korean prose merged in by lib/localize.ts.
-// Values (answer, choices, code, acceptedAnswers) are language-neutral and are never
+// Values (answer, choices, acceptedAnswers) are language-neutral and are never
 // replaced. `labels` only changes how an answer or option is displayed.
 
 export type DrillTextKo = {
@@ -9,7 +9,12 @@ export type DrillTextKo = {
   hint: string;
   explanation: string;
   scenario?: string;
+  // Only for sketches whose words differ by language. Program code is the same in both.
+  code?: string;
+  // The word that is left out of the Korean phrase.
+  missing?: string;
   labels?: Readonly<Record<string, string>>;
+  choiceNotes?: Readonly<Record<string, string>>;
 };
 
 export type TrackTextKo = {
@@ -25,8 +30,8 @@ export type CardTextKo = {
 
 export type DomainTextKo = {
   metadata?: { title?: string; description?: string };
-  welcomeTitle: string;
-  welcomeBody: string;
+  welcomeTitle?: string;
+  welcomeBody?: string;
   subjectName?: string; // Korean subject label used in welcome templates
   footerMeta?: string;
   floatingActionLabel?: string;

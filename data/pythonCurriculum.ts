@@ -1,4 +1,5 @@
 import type { DrillMode, LearningDrill, LearningTrack, TrackId } from "@/data/dojoTypes";
+import { withChoiceNotes } from "@/data/choiceNotes";
 import { buildCurriculumDrills, type CurriculumTopic } from "@/data/curriculumFactory";
 
 export type { DrillMode, TrackId };
@@ -46,7 +47,7 @@ const baseDrills: PythonDrill[] = [
     concept: "print output",
     prompt: "What does this program display?",
     answer: "Ready",
-    acceptedAnswers: ["ready"],
+    exactCase: true,
     choices: ["Ready", "\"Ready\"", "print", "None"],
     code: "print(\"Ready\")",
     hint: "print sends the value inside parentheses to the console.",
@@ -138,7 +139,7 @@ const baseDrills: PythonDrill[] = [
     concept: "list mutation",
     prompt: "What does items contain after append?",
     answer: "[1, 2, 3]",
-    acceptedAnswers: ["1,2,3", "[1,2,3]", "[1, 2, 3]"],
+    acceptedAnswers: ["1,2,3", "[1,2,3]"],
     choices: ["[1, 2]", "[1, 2, 3]", "[3]", "None"],
     code: "items = [1, 2]\nitems.append(3)",
     hint: "append changes the existing list.",
@@ -182,7 +183,8 @@ const baseDrills: PythonDrill[] = [
     concept: "slicing",
     prompt: "What is letters[1:4]?",
     answer: "['b', 'c', 'd']",
-    acceptedAnswers: ["b,c,d", "['b','c','d']", "['b', 'c', 'd']"],
+    acceptedAnswers: ["b,c,d", "b, c, d", "['b','c','d']", "[\"b\", \"c\", \"d\"]", "[\"b\",\"c\",\"d\"]"],
+    exactCase: true,
     choices: ["['a', 'b', 'c']", "['b', 'c', 'd']", "['b', 'c', 'd', 'e']", "['d']"],
     code: "letters = ['a', 'b', 'c', 'd', 'e']",
     hint: "The start index is included. The stop index is excluded.",
@@ -227,7 +229,8 @@ const baseDrills: PythonDrill[] = [
     concept: "default arguments",
     prompt: "What does greet(\"Mina\") return?",
     answer: "Hi Mina",
-    acceptedAnswers: ["hi mina", "\"hi mina\"", "'hi mina'"],
+    acceptedAnswers: ["\"Hi Mina\"", "'Hi Mina'"],
+    exactCase: true,
     choices: ["Hi name", "Hi Mina", "Mina Hi", "None"],
     code: "def greet(name, prefix=\"Hi\"):\n    return f\"{prefix} {name}\"",
     hint: "prefix uses its default because only name is passed.",
@@ -313,6 +316,7 @@ const baseDrills: PythonDrill[] = [
     concept: "generators",
     prompt: "What keyword lets a function produce one value at a time?",
     answer: "yield",
+    exactCase: true,
     choices: ["return", "yield", "await", "raise"],
     code: "def count_up():\n    yield 1\n    yield 2",
     hint: "It pauses the function instead of finishing it.",
@@ -367,7 +371,8 @@ const baseDrills: PythonDrill[] = [
     concept: "dataclasses",
     prompt: "Which decorator auto-generates init and repr for simple data objects?",
     answer: "@dataclass",
-    acceptedAnswers: ["dataclass", "@dataclass"],
+    acceptedAnswers: ["dataclass"],
+    exactCase: true,
     choices: ["@dataclass", "@staticmethod", "@property", "@contextmanager"],
     code: "from dataclasses import dataclass\n\n@dataclass\nclass Point:\n    x: int\n    y: int",
     hint: "It comes from the dataclasses module.",
@@ -407,7 +412,8 @@ const baseDrills: PythonDrill[] = [
     concept: "f-strings",
     prompt: "What does label contain?",
     answer: "Ada: 3",
-    acceptedAnswers: ["ada: 3", "\"ada: 3\"", "'ada: 3'"],
+    acceptedAnswers: ["\"Ada: 3\"", "'Ada: 3'"],
+    exactCase: true,
     choices: ["Ada: 3", "{name}: {score}", "Ada score", "3: Ada"],
     code: "name = \"Ada\"\nscore = 3\nlabel = f\"{name}: {score}\"",
     hint: "An f-string inserts the current values inside braces.",
@@ -518,6 +524,7 @@ const baseDrills: PythonDrill[] = [
     prompt: "Which standard module parses JSON text?",
     answer: "json",
     acceptedAnswers: ["json module", "the json module"],
+    exactCase: true,
     choices: ["json", "csv", "pickle", "pathlib"],
     code: "import json\nprofile = json.loads('{\"name\": \"Ada\"}')",
     hint: "It is named after the data format.",
@@ -622,7 +629,8 @@ const baseDrills: PythonDrill[] = [
     concept: "type hints",
     prompt: "What type hint means a list of strings?",
     answer: "list[str]",
-    acceptedAnswers: ["List[str]", "list of str", "list[str]"],
+    acceptedAnswers: ["List[str]", "list of str"],
+    exactCase: true,
     choices: ["list[str]", "str[]", "list(string)", "array<str>"],
     hint: "Modern Python uses built-in generic types.",
     explanation: "list[str] documents that each item in the list should be a string."
@@ -731,7 +739,8 @@ const baseDrills: PythonDrill[] = [
     concept: "memoization",
     prompt: "Which functools decorator caches recent function results?",
     answer: "lru_cache",
-    acceptedAnswers: ["@lru_cache", "functools.lru_cache"],
+    acceptedAnswers: ["@lru_cache", "functools.lru_cache", "@functools.lru_cache"],
+    exactCase: true,
     choices: ["lru_cache", "cached_property", "wraps", "partial"],
     code: "from functools import lru_cache",
     hint: "It keeps least-recently-used results.",
@@ -1367,4 +1376,4 @@ export const curriculumTopics: CurriculumTopic[] = [
   }
 ];
 
-export const drills: PythonDrill[] = [...baseDrills, ...buildCurriculumDrills("python-full", curriculumTopics)];
+export const drills: PythonDrill[] = [...baseDrills.map(withChoiceNotes), ...buildCurriculumDrills("python-full", curriculumTopics)];

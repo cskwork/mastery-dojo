@@ -6,7 +6,7 @@ import { getTrackMark, type LearningDomain, type LearningDrill } from "@/data/do
 import { fillText } from "@/data/i18n/uiStrings";
 import { useT } from "@/lib/i18n";
 import { missedDrills, scoreByTrack, type PracticeKind, type PracticeSet } from "@/lib/practice";
-import { labelFor } from "@/lib/question";
+import { gapPhrase, labelFor } from "@/lib/question";
 
 export function PracticeResults({
   kind,
@@ -100,17 +100,20 @@ export function PracticeResults({
           {missed.map(({ drill, answer }) => (
             <li key={drill.id}>
               <h3>{renderInline(drill.prompt)}</h3>
+              {drill.mode === "debug" && drill.scenario ? <p className="md-scenario">{renderInline(drill.scenario)}</p> : null}
+              {drill.missing ? <pre className="md-code">{gapPhrase(drill)}</pre> : null}
               {drill.code ? <pre className="md-code">{drill.code}</pre> : null}
               <dl>
                 <div>
                   <dt>{t("yourAnswer")}</dt>
-                  <dd className="miss">{answer.value ? labelFor(drill, answer.value) : t("noAnswer")}</dd>
+                  <dd className="miss">{answer.value ? renderInline(labelFor(drill, answer.value)) : t("noAnswer")}</dd>
                 </div>
                 <div>
                   <dt>{t("rightAnswer")}</dt>
-                  <dd className="correct">{labelFor(drill, drill.answer)}</dd>
+                  <dd className="correct">{renderInline(labelFor(drill, drill.answer))}</dd>
                 </div>
               </dl>
+              {drill.choiceNotes?.[answer.value] ? <p>{renderInline(drill.choiceNotes[answer.value])}</p> : null}
               <p>{renderInline(drill.explanation)}</p>
             </li>
           ))}

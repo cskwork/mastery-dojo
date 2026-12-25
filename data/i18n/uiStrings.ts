@@ -12,7 +12,7 @@ export const uiStrings = {
   settings: { ko: "설정", en: "Settings" },
   hint: { ko: "힌트", en: "Hint" },
   checkAnswer: { ko: "정답 확인", en: "Check answer" },
-  nextDrill: { ko: "다음 드릴", en: "Next drill" },
+  nextDrill: { ko: "다음 문제", en: "Next question" },
   reset: { ko: "초기화", en: "Reset" },
 
   // language toggle
@@ -38,7 +38,7 @@ export const uiStrings = {
 
   // drill card
   level: { ko: "레벨", en: "Level" },
-  drillsUnit: { ko: "드릴", en: "drills" }, // used as "{level} · 드릴 {n}개" / "{level} · {n} drills"
+  drillsUnit: { ko: "문제", en: "drills" }, // used as "{level} · 드릴 {n}개" / "{level} · {n} drills"
   typeAnswer: { ko: "정답을 입력하세요", en: "type the answer" },
 
   // metrics
@@ -69,7 +69,7 @@ export const uiStrings = {
   themeTitle: { ko: "테마", en: "Theme" },
   themeDesc: { ko: "라이트 또는 다크 모드", en: "Light or dark appearance" },
   soundTitle: { ko: "사운드", en: "Sound" },
-  soundDesc: { ko: "드릴 피드백 오디오", en: "Drill feedback audio" },
+  soundDesc: { ko: "정답과 오답을 알리는 효과음", en: "Drill feedback audio" },
   languageTitle: { ko: "언어", en: "Language" },
   languageDesc: { ko: "한국어 또는 영어", en: "Korean or English" },
   resetProgressTitle: { ko: "진행 초기화", en: "Reset progress" },
@@ -93,19 +93,19 @@ export const uiStrings = {
   achFullMastery: { ko: "완전 정복", en: "Full mastery" },
 
   // achievement descriptions
-  achFirstClearDesc: { ko: "첫 드릴을 클리어하세요.", en: "Clear your first drill." },
-  achEightClearsDesc: { ko: "드릴 8개를 클리어하세요.", en: "Clear eight drills." },
+  achFirstClearDesc: { ko: "첫 문제를 클리어하세요.", en: "Clear your first drill." },
+  achEightClearsDesc: { ko: "문제 8개를 클리어하세요.", en: "Clear eight drills." },
   achAllTracksStartedDesc: { ko: "모든 트랙에서 최소 1개 클리어하세요.", en: "Land at least one clear in every track." },
   achStreakFiveDesc: { ko: "5연속 정답을 달성하세요.", en: "Reach a five-answer streak." },
   achHighAccuracyDesc: { ko: "10회 이상에서 85%+ 정확도를 유지하세요.", en: "Hold 85%+ accuracy across 10+ attempts." },
-  achFullMasteryDesc: { ko: "도메인의 모든 드릴을 완료하세요.", en: "Complete every drill in the domain." },
+  achFullMasteryDesc: { ko: "도메인의 모든 문제를 완료하세요.", en: "Complete every drill in the domain." },
 
   // practice: reviews and tests
   sectionPractice: { ko: "연습", en: "Practice" },
   review: { ko: "복습", en: "Review" },
   test: { ko: "모의 시험", en: "Mock test" },
-  reviewDue: { ko: "틀렸던 문제 {count}개를 다시 풀 차례입니다.", en: "{count} missed drills are ready to try again." },
-  reviewNone: { ko: "틀린 문제가 여기에 모이고, 간격을 두고 다시 나옵니다.", en: "Drills you miss collect here and come back after a growing gap." },
+  reviewDue: { ko: "틀렸던 문제 {count}개를 다시 풀 차례입니다.", en: "{count} missed questions are ready to try again." },
+  reviewNone: { ko: "틀린 문제가 여기에 모이고, 간격을 두고 다시 나옵니다.", en: "Questions you miss collect here and come back after a growing gap." },
   reviewLater: { ko: "지금 풀 문제는 없습니다. 다음 복습은 {when}입니다.", en: "Nothing is due now. Next review: {when}." },
   reviewIntro: {
     ko: "문제마다 바로 채점합니다. 맞히면 1일, 3일, 7일, 14일 뒤에 다시 나오고, 틀리면 처음부터 반복합니다.",
@@ -151,9 +151,19 @@ export const uiStrings = {
   feedbackRevealed: { ko: "정답 공개", en: "Answer" },
   feedbackRepeat: { ko: "같은 답", en: "Same answer" },
   repeatAnswer: { ko: "이미 확인한 답입니다. 기록에는 남지 않았습니다.", en: "You already tried that. Nothing was recorded." },
+  afterMiss: { ko: "다시 고르거나 다음 문제로 넘어가십시오. 이 문제는 복습에서 다시 나옵니다.", en: "Choose again or move on. This question comes back in Review." },
+  afterMissTyped: { ko: "다시 입력하거나 ‘정답 보기’를 누르십시오. 이 문제는 복습에서 다시 나옵니다.", en: "Type again or press “Show answer”. This question comes back in Review." },
+  caseMiss: { ko: "철자는 맞지만 대문자와 소문자가 다릅니다. 이 답은 대소문자까지 같아야 합니다.", en: "The letters are right, but not the capitals. This answer must match upper and lower case." },
+  quotesMiss: { ko: "낱말은 맞지만 따옴표는 답에 들어가지 않습니다. 따옴표 없이 입력하십시오.", en: "The word is right, but the quotation marks are not part of the answer. Type it without them." },
+  missingMiss: { ko: "입력한 답에 빠진 낱말이 없습니다. ‘{first}’로 시작하는 {count}글자입니다.", en: "The missing word is not in your answer. It starts with “{first}” and has {count} letters." },
+  shapeMiss: { ko: "답이 다릅니다. ‘답의 모양’에 보이는 첫 글자와 글자 수에 맞춰 입력하십시오.", en: "That is different. Match the first letters and lengths in “Answer shape”." },
+  missingWord: { ko: "빈칸", en: "Fill the gap" },
+  fullPhrase: { ko: "전체: {answer}", en: "In full: {answer}" },
+  usualForm: { ko: "보통 `{answer}`처럼 씁니다.", en: "It is usually written `{answer}`." },
+  keyHintsMissed: { ko: "1–4 다시 · Enter 다음", en: "1–4 again · Enter next" },
   answerShape: { ko: "답의 모양", en: "Answer shape" },
   initialsShown: { ko: "답의 모양에 첫 글자를 표시했습니다.", en: "The answer shape now shows first letters." },
-  eitherLanguage: { ko: "한국어와 영어 중 하나로 입력하세요.", en: "Type the answer." },
+  eitherLanguage: { ko: "한국어나 영어로 입력하세요.", en: "Type the answer." },
   modeCleared: { ko: "이 모드의 {count}문제를 모두 풀었습니다. 여기서는 같은 문제가 반복됩니다.", en: "All {count} drills in this mode are cleared. They repeat from here." },
   domainCleared: { ko: "이 과목의 모든 문제를 풀었습니다.", en: "Every drill in this subject is cleared." },
   goToNext: { ko: "다음: {what}", en: "Next: {what}" },
@@ -184,17 +194,17 @@ export const uiStrings = {
   closeIndex: { ko: "목차 닫기", en: "Close index" },
   sectionDescription: { ko: "설명", en: "Description" },
   sectionTracks: { ko: "트랙", en: "Tracks" },
-  sectionManuals: { ko: "매뉴얼", en: "Manuals" },
+  sectionManuals: { ko: "과목", en: "Subjects" },
   sectionSeeAlso: { ko: "참고", en: "See also" },
   continueLabel: { ko: "이어하기", en: "Continue" },
   startLabel: { ko: "시작하기", en: "Start" },
   modeSuffix: { ko: "모드", en: "mode" },
-  drill: { ko: "드릴", en: "Drill" },
-  keyHints: { ko: "1–4 선택 · H 힌트, 한 번 더 누르면 정답", en: "1–4 choose · H hint, then answer" },
+  drill: { ko: "문제", en: "Question" },
+  keyHints: { ko: "1–4 선택 · H 힌트", en: "1–4 choose · H hint" },
   keyHintsReview: { ko: "1–4 선택", en: "1–4 choose" },
   keyHintsTyped: { ko: "입력 후 Enter 제출", en: "Type, then Enter to submit" },
   keyHintsInput: { ko: "입력 후 Enter 확인", en: "Type, then Enter to check" },
-  keyHintsSolved: { ko: "Enter 다음 드릴", en: "Enter next drill" },
+  keyHintsSolved: { ko: "Enter 다음 문제", en: "Enter next question" },
   emptyAnswer: {
     ko: "먼저 답을 고르거나 입력하세요. 기록에는 남지 않았습니다.",
     en: "Pick or type an answer first. Nothing was recorded."
@@ -206,7 +216,7 @@ export const uiStrings = {
   kanaCredit: { ko: "KanaDojo (영감 · 효과음 출처)", en: "KanaDojo (inspiration and click sounds)" },
   emptyProgressTitle: { ko: "아직 기록이 없습니다", en: "No attempts yet" },
   emptyProgressBody: {
-    ko: "첫 드릴을 풀면 XP, 정확도, 트랙별 진도가 여기에 쌓입니다.",
+    ko: "첫 문제를 풀면 XP, 정확도, 트랙별 진도가 여기에 쌓입니다.",
     en: "Answer your first drill and XP, accuracy, and per-track progress collect here."
   },
   startTraining: { ko: "훈련 시작", en: "Start training" },

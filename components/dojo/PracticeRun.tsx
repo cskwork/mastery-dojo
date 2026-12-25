@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { solvedNote, typedNote } from "@/components/dojo/answerNotes";
 import { QuestionBlock, noFeedback, type Feedback, type OptionState } from "@/components/dojo/QuestionBlock";
 import { CellMeter, modeLabelKey } from "@/components/dojo/shared";
 import type { DojoSound } from "@/components/dojo/useDojoAudio";
@@ -94,8 +95,16 @@ export function PracticeRun({
   });
 
   function currentFeedback(): Feedback {
-    if (graded?.correct) return { tone: "correct", label: t("feedbackCorrect"), text: drill.explanation };
-    if (graded) return { tone: "miss", label: t(graded.value ? "feedbackMiss" : "feedbackRevealed"), text: drill.explanation };
+    if (graded?.correct) return { tone: "correct", label: t("feedbackCorrect"), text: drill.explanation, more: solvedNote(t, question, graded.value) };
+    if (graded) {
+      const note = drill.mode === "input" ? typedNote(t, question, graded.value) : drill.choiceNotes?.[graded.value];
+      return {
+        tone: "miss",
+        label: t(graded.value ? "feedbackMiss" : "feedbackRevealed"),
+        text: note ?? drill.explanation,
+        more: note ? drill.explanation : undefined
+      };
+    }
     return empty ? { tone: "empty", label: t("feedbackEmpty"), text: t("emptyAnswer") } : noFeedback;
   }
 

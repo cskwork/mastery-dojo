@@ -6,8 +6,6 @@ export const sqldChrome: FactoryChromeKo = {
     title: "SQLDDojo - SQLD 기초부터 전문가까지",
     description: "KanaDojo 스타일의 SQLD 드릴 — DataQ SQL 개발자 시험 범위에 맞춘 실전 문제."
   },
-  welcomeTitle: "SQLDDojo에 오신 것을 환영합니다!",
-  welcomeBody: "SQLDDojo는 SQLD를 기초부터 전문가 수준까지 집중 드릴로 마스터할 수 있게 도와줍니다.",
   subjectName: "SQLD",
   footerMeta: "오픈소스 학습 프로젝트 · DataQ 시험 범위 기반",
   cards: {

@@ -19,12 +19,18 @@ export type LearningDrill = {
   prompt: string;
   answer: string;
   acceptedAnswers?: string[];
+  // The typed answer is program output or an identifier, where Ready and ready differ.
+  exactCase?: boolean;
+  // The one word of the answer that a typed question leaves out. The rest is on screen.
+  missing?: string;
   choices: string[];
   code?: string;
   // Plain-language situation shown above the options when the drill has no code.
   scenario?: string;
   // Display text by canonical value, for languages where options are translated.
   labels?: Readonly<Record<string, string>>;
+  // Why a wrong option is wrong, by canonical value.
+  choiceNotes?: Readonly<Record<string, string>>;
   hint: string;
   explanation: string;
 };

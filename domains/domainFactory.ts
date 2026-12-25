@@ -17,6 +17,7 @@ type DomainFactoryInput = {
   drills: LearningDrill[];
   footerMeta: string;
   floatingActionLabel?: string;
+  welcomeTitle?: string;
 };
 
 export function createLearningDomain(input: DomainFactoryInput): LearningDomain {
@@ -42,8 +43,8 @@ export function createLearningDomain(input: DomainFactoryInput): LearningDomain 
     home: {
       ariaLabel: `${input.primaryName} home`,
       floatingActionLabel: input.floatingActionLabel ?? `Start ${input.subjectName} training`,
-      welcomeTitle: `Welcome to ${input.primaryName}!`,
-      welcomeBody: `${input.primaryName} turns ${input.subjectName} into focused drills from beginner foundations to expertise.`,
+      welcomeTitle: input.welcomeTitle ?? `Learn ${input.subjectName} in short questions.`,
+      welcomeBody: "Pick an answer and see at once why it is right or wrong. Questions you miss collect in Review and come back later.",
       cards: input.cards
     },
     training: {
@@ -54,7 +55,7 @@ export function createLearningDomain(input: DomainFactoryInput): LearningDomain 
         home: "Home",
         hint: "Hint",
         check: "Check answer",
-        next: "Next drill"
+        next: "Next question"
       }
     },
     footer: {
